@@ -38,6 +38,11 @@
   <symbol id="i-enveloppe" viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="3" fill="currentColor" stroke="#141218" stroke-width="2.6"/><path d="M5.5 12.5L24 26l18.5-13.5" fill="none" stroke="#141218" stroke-width="2.6" stroke-linejoin="round"/></symbol>
   <symbol id="i-terminal" viewBox="0 0 48 48"><rect x="4" y="7" width="40" height="34" rx="5" fill="#16131F" stroke="#141218" stroke-width="2.6"/><path d="M12 18l7 6-7 6" fill="none" stroke="#19C59A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 31h12" stroke="#FFD23F" stroke-width="3" stroke-linecap="round"/></symbol>
   <symbol id="i-doc" viewBox="0 0 48 48"><path d="M11 4h19l9 9v31H11z" fill="#FFF8EC" stroke="#141218" stroke-width="2.6" stroke-linejoin="round"/><path d="M30 4v9h9" fill="none" stroke="#141218" stroke-width="2.6" stroke-linejoin="round"/><rect x="15" y="24" width="20" height="10" rx="2" fill="currentColor" stroke="#141218" stroke-width="2"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 48 48"><rect x="9" y="3" width="30" height="42" rx="4" fill="currentColor" stroke="#141218" stroke-width="2.6"/><rect x="14" y="8" width="20" height="9" rx="1.5" fill="#16131F" stroke="#141218" stroke-width="2"/><path d="M17.5 12.5h9" stroke="#19C59A" stroke-width="2.4" stroke-linecap="round"/><g stroke="#141218" stroke-width="1.8"><rect x="14" y="21" width="5" height="5" rx="1" fill="#FFF8EC"/><rect x="21.5" y="21" width="5" height="5" rx="1" fill="#FFF8EC"/><rect x="29" y="21" width="5" height="5" rx="1" fill="#FFF8EC"/><rect x="14" y="29" width="5" height="5" rx="1" fill="#FFF8EC"/><rect x="21.5" y="29" width="5" height="5" rx="1" fill="#FFF8EC"/><rect x="29" y="29" width="5" height="12" rx="1" fill="#FF6A3D"/><rect x="14" y="36.5" width="12.5" height="4.5" rx="1" fill="#FFF8EC"/></g></symbol>
+  <symbol id="i-ticket" viewBox="0 0 48 48"><path d="M5 13a3 3 0 0 1 3-3h32a3 3 0 0 1 3 3v6a5 5 0 0 0 0 10v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-6a5 5 0 0 0 0-10z" fill="currentColor" stroke="#141218" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 11v26" stroke="#141218" stroke-width="2.2" stroke-dasharray="3 3"/><path d="M11 19h14M11 25h10M11 31h12" stroke="#141218" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-mine" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="7" fill="currentColor" stroke="#141218" stroke-width="2.6"/><path d="M24 10v28M10 24h28M14.5 14.5l19 19M33.5 14.5l-19 19" stroke="#141218" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="9" fill="#141218"/><circle cx="21" cy="21" r="2.6" fill="#FFF8EC"/></symbol>
+  <symbol id="i-photos" viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="4" fill="#FFF8EC" stroke="#141218" stroke-width="2.6"/><rect x="8.5" y="12.5" width="31" height="23" rx="2" fill="currentColor" stroke="#141218" stroke-width="2"/><circle cx="31" cy="19" r="3.5" fill="#FFD23F" stroke="#141218" stroke-width="2"/><path d="M8.5 35.5l9-10 7 7 4-4 11 7z" fill="#19C59A" stroke="#141218" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-apps" viewBox="0 0 48 48"><g stroke="#141218" stroke-width="2.4"><rect x="5" y="5" width="16" height="16" rx="4" fill="#FF6A3D"/><rect x="27" y="5" width="16" height="16" rx="4" fill="#3B6BFF"/><rect x="5" y="27" width="16" height="16" rx="4" fill="#FFD23F"/><rect x="27" y="27" width="16" height="16" rx="4" fill="#19C59A"/></g></symbol>
   <symbol id="i-corbeille" viewBox="0 0 48 48"><path d="M12 13h24l-2.5 30h-19z" fill="currentColor" stroke="#141218" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 13h32M19 7h10v6M20 20v16M28 20v16" fill="none" stroke="#141218" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -95,6 +100,12 @@
         <button role="menuitem" type="button" data-ouvrir="stages">Stages</button>
         <button role="menuitem" type="button" data-ouvrir="veille">Veille</button>
         <button role="menuitem" type="button" data-ouvrir="contact">Contact</button>
+        <hr>
+        <button role="menuitem" type="button" data-ouvrir="applications">Toutes les applications</button>
+        <button role="menuitem" type="button" data-ouvrir="photos">Photos</button>
+        <button role="menuitem" type="button" data-ouvrir="calc-ip">Calculatrice IP</button>
+        <button role="menuitem" type="button" data-ouvrir="tickets">Tickets</button>
+        <button role="menuitem" type="button" data-ouvrir="demineur">Démineur</button>
       </div>
     </div>
     <div class="menu">
@@ -103,6 +114,7 @@
         <button role="menuitem" type="button" data-action="cmd:ipconfig">Configuration IP</button>
         <button role="menuitem" type="button" data-action="cmd:ping srv-ad">Ping SRV-AD</button>
         <button role="menuitem" type="button" data-action="cmd:nmap 192.168.10.0/24">Scanner le labo</button>
+        <button role="menuitem" type="button" data-ouvrir="calc-ip">Calculatrice IP</button>
       </div>
     </div>
     <div class="menu">
@@ -135,11 +147,16 @@
     <button class="ic" type="button" data-ouvrir="stages" style="--c:#8E6CFF; --i:4"><svg aria-hidden="true"><use href="#i-antenne"/></svg><span>Stages</span></button>
     <button class="ic" type="button" data-ouvrir="veille" style="--c:#3CC8FF; --i:5"><svg aria-hidden="true"><use href="#i-globe"/></svg><span>Veille</span></button>
     <button class="ic" type="button" data-ouvrir="contact" style="--c:#FF6A3D; --i:6"><svg aria-hidden="true"><use href="#i-enveloppe"/></svg><span>Contact</span></button>
+    <button class="ic" type="button" data-ouvrir="applications" style="--c:#FFF8EC; --i:7"><svg aria-hidden="true"><use href="#i-apps"/></svg><span>Applications</span></button>
+    <button class="ic ic-mobile" type="button" data-ouvrir="calc-ip" style="--c:#3CC8FF; --i:8"><svg aria-hidden="true"><use href="#i-calc"/></svg><span>Calculatrice IP</span></button>
+    <button class="ic ic-mobile" type="button" data-ouvrir="tickets" style="--c:#FFD23F; --i:8"><svg aria-hidden="true"><use href="#i-ticket"/></svg><span>Tickets</span></button>
+    <button class="ic ic-mobile" type="button" data-ouvrir="demineur" style="--c:#19C59A; --i:8"><svg aria-hidden="true"><use href="#i-mine"/></svg><span>Démineur</span></button>
   </nav>
   <div class="fichiers">
-    <a class="ic" href="cv-ahmed-bouziani.pdf" target="_blank" rel="noopener" style="--c:#FF6A3D; --i:7"><svg aria-hidden="true"><use href="#i-doc"/></svg><span>CV.pdf</span></a>
-    <a class="ic" href="metier-administrateur-systemes-reseaux.pdf" target="_blank" rel="noopener" style="--c:#3B6BFF; --i:8"><svg aria-hidden="true"><use href="#i-doc"/></svg><span>Fiche métier.pdf</span></a>
-    <button class="ic" type="button" data-ouvrir="corbeille" style="--c:#D9D3F5; --i:9"><svg aria-hidden="true"><use href="#i-corbeille"/></svg><span>Corbeille</span></button>
+    <a class="ic" href="cv-ahmed-bouziani.pdf" target="_blank" rel="noopener" style="--c:#FF6A3D; --i:8"><svg aria-hidden="true"><use href="#i-doc"/></svg><span>CV.pdf</span></a>
+    <a class="ic" href="metier-administrateur-systemes-reseaux.pdf" target="_blank" rel="noopener" style="--c:#3B6BFF; --i:9"><svg aria-hidden="true"><use href="#i-doc"/></svg><span>Fiche métier.pdf</span></a>
+    <button class="ic" type="button" data-ouvrir="photos" style="--c:#8E6CFF; --i:10"><svg aria-hidden="true"><use href="#i-photos"/></svg><span>Photos</span></button>
+    <button class="ic" type="button" data-ouvrir="corbeille" style="--c:#D9D3F5; --i:11"><svg aria-hidden="true"><use href="#i-corbeille"/></svg><span>Corbeille</span></button>
   </div>
 
   <!-- ========== BIENVENUE ========== -->
@@ -321,15 +338,15 @@
   <!-- ========== VEILLE ========== -->
   <section class="fenetre f-cyan" id="veille" data-app="veille" role="dialog" aria-labelledby="t-veille" hidden>
     <header class="f-barre"><div class="f-boutons"><button class="f-fermer" type="button" aria-label="Fermer Veille"></button><button class="f-reduire" type="button" aria-label="Réduire Veille"></button><button class="f-agrandir" type="button" aria-label="Agrandir Veille"></button></div><i class="rayures"></i><h2 class="f-titre" id="t-veille">Navigateur · Veille technologique</h2><i class="rayures"></i></header>
-    <div class="nav-barre" aria-hidden="true"><span class="nav-fleches">‹ ›</span><span class="nav-url">🔒 pearltrees.com/mandyhateacc</span><span class="nav-etoile">☆</span></div>
+    <div class="nav-barre" aria-hidden="true"><span class="nav-fleches">‹ ›</span><span class="nav-url">🔒 pearltrees.com/ahmed__</span><span class="nav-etoile">☆</span></div>
     <div class="f-corps veille">
       <p class="intro">Je classe mes ressources par sujet sur Pearltrees, puis je les vérifie et les relie à ma formation en systèmes et réseaux.</p>
       <div class="favoris">
-        <a class="favori" href="https://www.pearltrees.com/mandyhateacc/zoom-sur-la-faille-php/id110354488" target="_blank" rel="noopener noreferrer" style="--c:#FF6A3D">
+        <a class="favori" href="https://www.pearltrees.com/ahmed__/zoom-sur-la-faille-php/id110354488" target="_blank" rel="noopener noreferrer" style="--c:#FF6A3D">
           <span class="fav-cat">01 · Sécurité applicative</span><b>Zoom sur la faille PHP</b><span class="fav-txt">Ressources autour des failles PHP et des enjeux de sécurité des applications web.</span><span class="fav-ouvrir">Ouvrir la collection ↗</span></a>
-        <a class="favori" href="https://www.pearltrees.com/mandyhateacc/l-ia-au-service-du-sisr/id110354483" target="_blank" rel="noopener noreferrer" style="--c:#8E6CFF">
+        <a class="favori" href="https://www.pearltrees.com/ahmed__/l-ia-au-service-du-sisr/id110354483" target="_blank" rel="noopener noreferrer" style="--c:#8E6CFF">
           <span class="fav-cat">02 · IA &amp; infrastructure</span><b>L’IA au service du SISR</b><span class="fav-txt">Un dossier sur les usages possibles de l’intelligence artificielle en systèmes et réseaux.</span><span class="fav-ouvrir">Ouvrir la collection ↗</span></a>
-        <a class="favori" href="https://www.pearltrees.com/mandyhateacc/la-cybersecurite-dans-reseau/id110354477" target="_blank" rel="noopener noreferrer" style="--c:#19C59A">
+        <a class="favori" href="https://www.pearltrees.com/ahmed__/la-cybersecurite-dans-reseau/id110354477" target="_blank" rel="noopener noreferrer" style="--c:#19C59A">
           <span class="fav-cat">03 · Réseau &amp; défense</span><b>La cybersécurité dans le réseau</b><span class="fav-txt">Ressources consacrées aux menaces réseau et à la protection des infrastructures.</span><span class="fav-ouvrir">Ouvrir la collection ↗</span></a>
       </div>
       <h3>Mon circuit de veille</h3>
@@ -377,6 +394,99 @@
     </div>
   </section>
 
+
+  <!-- ========== PHOTOS ========== -->
+  <section class="fenetre f-violet" id="photos" data-app="photos" role="dialog" aria-labelledby="t-photos" hidden>
+    <header class="f-barre"><div class="f-boutons"><button class="f-fermer" type="button" aria-label="Fermer Photos"></button><button class="f-reduire" type="button" aria-label="Réduire Photos"></button><button class="f-agrandir" type="button" aria-label="Agrandir Photos"></button></div><i class="rayures"></i><h2 class="f-titre" id="t-photos">Photos · Galerie</h2><i class="rayures"></i></header>
+    <div class="photos-barre" role="toolbar" aria-label="Albums">
+      <button class="album" type="button" data-album="tout" aria-pressed="true">Tout</button>
+      <button class="album" type="button" data-album="portfolio" aria-pressed="false">Portfolio</button>
+      <button class="album" type="button" data-album="documents" aria-pressed="false">Documents</button>
+      <button class="album" type="button" data-album="labos" aria-pressed="false">Labos</button>
+      <span class="photos-nb" aria-live="polite">6 photos</span>
+    </div>
+    <div class="f-corps photos">
+      <h3 class="titre-doc">Galerie</h3>
+      <ul class="grille-photos">
+        <li data-album="portfolio"><button class="vignette" type="button" data-src="galerie/ahmedos-v3.jpg" data-legende="La version actuelle de mon portfolio : un système d’exploitation rétro avec fenêtres, dock et terminal."><img src="galerie/ahmedos-v3-mini.jpg" alt="AhmedOS · v3" loading="lazy" width="280" height="175"><span class="v-titre">AhmedOS · v3</span><span class="v-date">Décembre 2026</span></button></li>
+        <li data-album="portfolio"><button class="vignette" type="button" data-src="galerie/ahmedos-mobile.jpg" data-legende="Sur téléphone, le bureau devient un écran d’accueil et chaque application s’ouvre en plein écran."><img src="galerie/ahmedos-mobile-mini.jpg" alt="AhmedOS sur mobile" loading="lazy" width="280" height="175"><span class="v-titre">AhmedOS sur mobile</span><span class="v-date">Décembre 2026</span></button></li>
+        <li data-album="portfolio"><button class="vignette" type="button" data-src="galerie/portfolio-v2-intro-3d.jpg" data-legende="Deuxième version : une intro en 3D (Three.js) qui traverse une allée de serveurs avant d’arriver sur le site."><img src="galerie/portfolio-v2-intro-3d-mini.jpg" alt="Intro 3D « data center » · v2" loading="lazy" width="280" height="175"><span class="v-titre">Intro 3D « data center » · v2</span><span class="v-date">Novembre 2026</span></button></li>
+        <li data-album="portfolio"><button class="vignette" type="button" data-src="galerie/portfolio-v1-terminal.jpg" data-legende="Première version : un portfolio sombre avec un terminal interactif et le schéma de mon labo."><img src="galerie/portfolio-v1-terminal-mini.jpg" alt="Portfolio « terminal » · v1" loading="lazy" width="280" height="175"><span class="v-titre">Portfolio « terminal » · v1</span><span class="v-date">Novembre 2026</span></button></li>
+        <li data-album="documents"><button class="vignette" type="button" data-src="galerie/carte-heuristique.jpg" data-legende="Réalisée avec MindMeister pour la réalisation R1 (module B1.6)."><img src="galerie/carte-heuristique-mini.jpg" alt="Carte heuristique du métier" loading="lazy" width="280" height="175"><span class="v-titre">Carte heuristique du métier</span><span class="v-date">Octobre 2026</span></button></li>
+        <li data-album="documents"><button class="vignette" type="button" data-src="galerie/fiche-metier.jpg" data-legende="Le document de présentation du métier d’administrateur systèmes et réseaux (module B1.6)."><img src="galerie/fiche-metier-mini.jpg" alt="Fiche métier" loading="lazy" width="280" height="175"><span class="v-titre">Fiche métier</span><span class="v-date">Octobre 2026</span></button></li>
+        <li data-album="labos" class="a-venir"><div class="vignette vide"><span class="plus" aria-hidden="true">+</span><b>Mes machines virtuelles</b><small>Captures à venir</small></div></li>
+        <li data-album="labos" class="a-venir"><div class="vignette vide"><span class="plus" aria-hidden="true">+</span><b>Active Directory</b><small>Captures à venir</small></div></li>
+        <li data-album="labos" class="a-venir"><div class="vignette vide"><span class="plus" aria-hidden="true">+</span><b>GLPI</b><small>Captures à venir</small></div></li>
+      </ul>
+    </div>
+    <div class="visionneuse" hidden>
+      <figure><img alt=""><figcaption><b></b><span></span></figcaption></figure>
+      <button class="vis-prec" type="button" aria-label="Photo précédente">‹</button>
+      <button class="vis-suiv" type="button" aria-label="Photo suivante">›</button>
+      <button class="vis-fermer" type="button" aria-label="Fermer la photo">×</button>
+    </div>
+  </section>
+
+  <!-- ========== CALCULATRICE IP ========== -->
+  <section class="fenetre f-cyan" id="calc-ip" data-app="calc-ip" role="dialog" aria-labelledby="t-calc-ip" hidden>
+    <header class="f-barre"><div class="f-boutons"><button class="f-fermer" type="button" aria-label="Fermer la calculatrice IP"></button><button class="f-reduire" type="button" aria-label="Réduire la calculatrice IP"></button><button class="f-agrandir" type="button" aria-label="Agrandir la calculatrice IP"></button></div><i class="rayures"></i><h2 class="f-titre" id="t-calc-ip">Calculatrice IP</h2><i class="rayures"></i></header>
+    <div class="f-corps calc">
+      <h3 class="titre-doc">Calculatrice IP</h3>
+      <label class="calc-champ" for="calc-entree"><span>Adresse IP / masque</span></label>
+      <div class="calc-ligne">
+        <input id="calc-entree" type="text" value="192.168.10.0/24" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="calc-erreur">
+        <span class="calc-cidr">/<b id="calc-cidr">24</b></span>
+      </div>
+      <input id="calc-plage" class="calc-plage" type="range" min="0" max="32" value="24" aria-label="Longueur du préfixe (CIDR)">
+      <div class="calc-presets"><span>Exemples :</span><button type="button" data-preset="192.168.10.0/24">Mon labo</button><button type="button" data-preset="192.168.1.70/26">/26</button><button type="button" data-preset="172.16.5.4/20">/20</button><button type="button" data-preset="10.0.0.0/8">/8</button><button type="button" data-preset="192.168.10.1/30">/30</button></div>
+      <p class="calc-erreur" id="calc-erreur" role="alert" hidden></p>
+      <dl class="calc-res" aria-live="polite"></dl>
+      <div class="calc-bin" aria-hidden="true"></div>
+      <div class="calc-decoupe">
+        <p><label for="calc-n">Découper en</label> <select id="calc-n"><option>2</option><option selected>4</option><option>8</option><option>16</option></select> sous-réseaux</p>
+        <div class="table-scroll"><table class="calc-table"><thead><tr><th scope="col">Sous-réseau</th><th scope="col">Plage utilisable</th><th scope="col">Broadcast</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TICKETS ========== -->
+  <section class="fenetre f-jaune" id="tickets" data-app="tickets" role="dialog" aria-labelledby="t-tickets" hidden>
+    <header class="f-barre"><div class="f-boutons"><button class="f-fermer" type="button" aria-label="Fermer Tickets"></button><button class="f-reduire" type="button" aria-label="Réduire Tickets"></button><button class="f-agrandir" type="button" aria-label="Agrandir Tickets"></button></div><i class="rayures"></i><h2 class="f-titre" id="t-tickets">Tickets · Assistance</h2><i class="rayures"></i></header>
+    <div class="onglets" role="tablist" aria-label="Tickets">
+      <button role="tab" type="button" id="tko-nouveau" aria-controls="tk-nouveau" aria-selected="true">Nouveau ticket</button>
+      <button role="tab" type="button" id="tko-liste" aria-controls="tk-liste" aria-selected="false" tabindex="-1">Suivi <span class="nb-tk">2</span></button>
+    </div>
+    <div class="f-corps tickets">
+      <div class="panneau" role="tabpanel" id="tk-nouveau" aria-labelledby="tko-nouveau">
+        <h3 class="titre-doc">Ouvrir un ticket</h3>
+        <form class="tk-form" novalidate>
+          <p class="intro">Une proposition de stage, une question ? Ouvre un ticket comme sur GLPI : il arrive directement dans ma boîte mail.</p>
+          <label>Type de demande
+            <select name="type"><option>Proposition de stage</option><option>Question sur mon parcours</option><option>Signaler un problème sur le site</option><option>Autre demande</option></select></label>
+          <fieldset class="tk-urgence"><legend>Urgence</legend>
+            <label><input type="radio" name="urgence" value="Basse"><span>Basse</span></label>
+            <label><input type="radio" name="urgence" value="Moyenne" checked><span>Moyenne</span></label>
+            <label><input type="radio" name="urgence" value="Haute"><span>Haute</span></label>
+            <label><input type="radio" name="urgence" value="Très haute"><span>Très haute</span></label>
+          </fieldset>
+          <label>Titre <input name="titre" type="text" maxlength="90" placeholder="Ex. Stage systèmes et réseaux dans notre entreprise" required></label>
+          <label>Description <textarea name="desc" rows="4" placeholder="Décris ta demande…"></textarea></label>
+          <div class="tk-2col"><label>Ton nom <input name="nom" type="text" autocomplete="name"></label><label>Entreprise <input name="entreprise" type="text" autocomplete="organization"></label></div>
+          <p class="tk-erreur" role="alert" hidden>Donne un titre à ton ticket.</p>
+          <div class="tk-actions"><button class="bt bt-noir" type="submit">Créer le ticket</button><span>Le ticket s’ouvre dans ta messagerie : il ne reste qu’à l’envoyer.</span></div>
+        </form>
+        <div class="tk-ok" hidden><p class="tk-ok-num"></p><p>Ta messagerie s’ouvre avec le ticket prêt à envoyer. Merci !</p><button class="bt" type="button" data-tk="encore">Créer un autre ticket</button></div>
+      </div>
+      <div class="panneau" role="tabpanel" id="tk-liste" aria-labelledby="tko-liste" hidden>
+        <h3 class="titre-doc">Suivi des tickets</h3>
+        <ul class="tk-liste">
+          <li><span class="tk-num">#1042</span><div><b>Trouver un stage en systèmes et réseaux (mai → août)</b><small>Demande · urgence haute · attribué à Ahmed</small></div><span class="tk-statut encours">En cours</span></li>
+          <li><span class="tk-num">#1041</span><div><b>Mettre en ligne le portfolio AhmedOS</b><small>Demande · urgence moyenne · attribué à Ahmed</small></div><span class="tk-statut resolu">Résolu</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- ========== TERMINAL ========== -->
   <section class="fenetre f-noir" id="terminal" data-app="terminal" role="dialog" aria-labelledby="t-terminal" hidden>
     <header class="f-barre"><div class="f-boutons"><button class="f-fermer" type="button" aria-label="Fermer le terminal"></button><button class="f-reduire" type="button" aria-label="Réduire le terminal"></button><button class="f-agrandir" type="button" aria-label="Agrandir le terminal"></button></div><i class="rayures"></i><h2 class="f-titre" id="t-terminal">Terminal — ahmed@os</h2><i class="rayures"></i></header>
@@ -390,6 +500,46 @@
   <section class="fenetre f-creme" id="corbeille" data-app="corbeille" role="dialog" aria-labelledby="t-corbeille" hidden>
     <header class="f-barre"><div class="f-boutons"><button class="f-fermer" type="button" aria-label="Fermer la corbeille"></button><button class="f-reduire" type="button" aria-label="Réduire la corbeille"></button><button class="f-agrandir" type="button" aria-label="Agrandir la corbeille"></button></div><i class="rayures"></i><h2 class="f-titre" id="t-corbeille">Corbeille</h2><i class="rayures"></i></header>
     <div class="f-corps corbeille"><svg aria-hidden="true" style="--c:#D9D3F5"><use href="#i-corbeille"/></svg><p><b>La corbeille est vide.</b></p><p>Ici, rien n’est à jeter : chaque étape du parcours compte.</p></div>
+  </section>
+
+  <!-- ========== DÉMINEUR ========== -->
+  <section class="fenetre f-vert" id="demineur" data-app="demineur" role="dialog" aria-labelledby="t-demineur" hidden>
+    <header class="f-barre"><div class="f-boutons"><button class="f-fermer" type="button" aria-label="Fermer le Démineur"></button><button class="f-reduire" type="button" aria-label="Réduire le Démineur"></button><button class="f-agrandir" type="button" aria-label="Agrandir le Démineur"></button></div><i class="rayures"></i><h2 class="f-titre" id="t-demineur">Démineur</h2><i class="rayures"></i></header>
+    <div class="f-corps demineur">
+      <div class="dm-tete">
+        <span class="dm-compteur" id="dm-mines" aria-label="Mines restantes">010</span>
+        <button class="dm-visage" type="button" aria-label="Nouvelle partie">🙂</button>
+        <span class="dm-compteur" id="dm-temps" aria-label="Temps">000</span>
+      </div>
+      <div class="dm-options">
+        <button type="button" data-niveau="debutant" aria-pressed="true">Débutant</button>
+        <button type="button" data-niveau="moyen" aria-pressed="false">Moyen</button>
+        <button type="button" class="dm-drapeau" aria-pressed="false">🚩 Drapeau</button>
+      </div>
+      <div class="dm-grille" role="grid" aria-label="Grille du démineur"></div>
+      <p class="dm-aide">Clic : révéler · clic droit (ou mode 🚩) : drapeau</p>
+    </div>
+  </section>
+
+  <!-- ========== APPLICATIONS ========== -->
+  <section class="fenetre f-creme" id="applications" data-app="applications" role="dialog" aria-labelledby="t-applications" hidden>
+    <header class="f-barre"><div class="f-boutons"><button class="f-fermer" type="button" aria-label="Fermer Applications"></button><button class="f-reduire" type="button" aria-label="Réduire Applications"></button><button class="f-agrandir" type="button" aria-label="Agrandir Applications"></button></div><i class="rayures"></i><h2 class="f-titre" id="t-applications">Applications</h2><i class="rayures"></i></header>
+    <div class="f-corps lanceur">
+      <div class="lanceur-grille">
+        <button class="lanceur-app" type="button" data-ouvrir="profil" style="--c:#FFD23F"><svg aria-hidden="true"><use href="#i-id"/></svg><b>Profil</b><span>Qui je suis</span></button>
+        <button class="lanceur-app" type="button" data-ouvrir="parcours" style="--c:#19C59A"><svg aria-hidden="true"><use href="#i-maj"/></svg><b>Parcours</b><span>Mes formations</span></button>
+        <button class="lanceur-app" type="button" data-ouvrir="competences" style="--c:#3B6BFF"><svg aria-hidden="true"><use href="#i-engrenage"/></svg><b>Compétences</b><span>Référentiel et outils</span></button>
+        <button class="lanceur-app" type="button" data-ouvrir="realisations" style="--c:#FF8FD2"><svg aria-hidden="true"><use href="#i-realisations"/></svg><b>Réalisations</b><span>Mes fiches R1…</span></button>
+        <button class="lanceur-app" type="button" data-ouvrir="stages" style="--c:#8E6CFF"><svg aria-hidden="true"><use href="#i-antenne"/></svg><b>Stages</b><span>Ma recherche</span></button>
+        <button class="lanceur-app" type="button" data-ouvrir="veille" style="--c:#3CC8FF"><svg aria-hidden="true"><use href="#i-globe"/></svg><b>Veille</b><span>Mes collections</span></button>
+        <button class="lanceur-app" type="button" data-ouvrir="contact" style="--c:#FF6A3D"><svg aria-hidden="true"><use href="#i-enveloppe"/></svg><b>Contact</b><span>Me joindre</span></button>
+        <button class="lanceur-app" type="button" data-ouvrir="photos" style="--c:#8E6CFF"><svg aria-hidden="true"><use href="#i-photos"/></svg><b>Photos</b><span>La galerie</span></button>
+        <button class="lanceur-app" type="button" data-ouvrir="calc-ip" style="--c:#3CC8FF"><svg aria-hidden="true"><use href="#i-calc"/></svg><b>Calculatrice IP</b><span>Réseaux et masques</span></button>
+        <button class="lanceur-app" type="button" data-ouvrir="tickets" style="--c:#FFD23F"><svg aria-hidden="true"><use href="#i-ticket"/></svg><b>Tickets</b><span>Ouvrir une demande</span></button>
+        <button class="lanceur-app" type="button" data-ouvrir="demineur" style="--c:#19C59A"><svg aria-hidden="true"><use href="#i-mine"/></svg><b>Démineur</b><span>Une petite pause</span></button>
+        <button class="lanceur-app" type="button" data-ouvrir="terminal" style="--c:#16131F"><svg aria-hidden="true"><use href="#i-terminal"/></svg><b>Terminal</b><span>Pour les curieux</span></button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -409,9 +559,15 @@
   <button class="app masque-mobile" type="button" data-ouvrir="veille" style="--c:#3CC8FF"><svg aria-hidden="true"><use href="#i-globe"/></svg><span class="bulle">Veille</span></button>
   <button class="app" type="button" data-ouvrir="contact" style="--c:#FF6A3D"><svg aria-hidden="true"><use href="#i-enveloppe"/></svg><span class="bulle">Contact</span></button>
   <i class="sep masque-mobile" aria-hidden="true"></i>
+  <button class="app masque-mobile" type="button" data-ouvrir="photos" style="--c:#8E6CFF"><svg aria-hidden="true"><use href="#i-photos"/></svg><span class="bulle">Photos</span></button>
+  <button class="app masque-mobile" type="button" data-ouvrir="calc-ip" style="--c:#3CC8FF"><svg aria-hidden="true"><use href="#i-calc"/></svg><span class="bulle">Calculatrice IP</span></button>
+  <button class="app masque-mobile" type="button" data-ouvrir="tickets" style="--c:#FFD23F"><svg aria-hidden="true"><use href="#i-ticket"/></svg><span class="bulle">Tickets</span></button>
+  <button class="app masque-mobile" type="button" data-ouvrir="demineur" style="--c:#19C59A"><svg aria-hidden="true"><use href="#i-mine"/></svg><span class="bulle">Démineur</span></button>
+  <i class="sep masque-mobile" aria-hidden="true"></i>
   <button class="app" type="button" data-ouvrir="terminal"><svg aria-hidden="true"><use href="#i-terminal"/></svg><span class="bulle">Terminal</span></button>
 </nav>
 
 <script src="os.js"></script>
+<script src="apps.js"></script>
 </body>
 </html>

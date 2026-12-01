@@ -17,8 +17,8 @@
   const bureau = $("#bureau");
   const fenetres = {};
   $$(".fenetre").forEach((f) => { fenetres[f.dataset.app] = f; });
-  const NOMS = { bienvenue: "Bienvenue", profil: "Profil", parcours: "Parcours", competences: "Compétences", realisations: "Réalisations", stages: "Stages", veille: "Veille", contact: "Contact", terminal: "Terminal", apropos: "À propos", corbeille: "Corbeille" };
-  const LARGEURS = { bienvenue: 660, profil: 640, parcours: 620, competences: 640, realisations: 780, stages: 520, veille: 780, contact: 600, terminal: 560, apropos: 450, corbeille: 380 };
+  const NOMS = { bienvenue: "Bienvenue", profil: "Profil", parcours: "Parcours", competences: "Compétences", realisations: "Réalisations", stages: "Stages", veille: "Veille", contact: "Contact", terminal: "Terminal", apropos: "À propos", corbeille: "Corbeille", applications: "Applications", photos: "Photos", "calc-ip": "Calculatrice IP", tickets: "Tickets", demineur: "Démineur" };
+  const LARGEURS = { bienvenue: 660, profil: 640, parcours: 620, competences: 640, realisations: 780, stages: 520, veille: 780, contact: 600, terminal: 560, apropos: 450, corbeille: 380, applications: 640, photos: 800, "calc-ip": 600, tickets: 620, demineur: 360 };
   const CV = "cv-ahmed-bouziani.pdf";
   let zMax = 30, cascade = 0;
 
@@ -28,7 +28,7 @@
   // Disposition d'accueil : Bienvenue à gauche, terminal et compétences dans la place restante à droite
   function accueil() {
     const W = bureau.clientWidth, bx = Math.max(124, Math.round(W * 0.09)), bw = Math.round(Math.min(660, Math.max(520, W * 0.46)));
-    return { bx, bw, libre: W - (bx + bw) - 70 };
+    return { bx, bw, libre: W - (bx + bw) - 166 };
   }
   function placer(f, mode) {
     const app = f.dataset.app, W = bureau.clientWidth, H = bureau.clientHeight, A = accueil();
@@ -36,11 +36,12 @@
     if (mode === "accueil") w = app === "bienvenue" ? A.bw : Math.min(560, Math.max(380, A.libre));
     let x, y;
     if (mode === "accueil" && app === "bienvenue") { x = A.bx; y = 22; }
-    else if (mode === "accueil" && app === "terminal") { x = W - w - 40; y = 14; }
-    else if (mode === "accueil" && app === "competences") { x = W - w - 40; y = Math.round(H * 0.43); }
+    else if (mode === "accueil" && app === "terminal") { x = W - w - 136; y = 14; }
+    else if (mode === "accueil" && app === "competences") { x = W - w - 136; y = Math.round(H * 0.43); }
     else if (mode === "visite") { x = Math.round((W - w) / 2); y = 18; }
     else { x = Math.round((W - w) / 2 + cascade * 28 - 60); y = 22 + cascade * 26; cascade = (cascade + 1) % 6; }
     x = Math.max(8, Math.min(x, W - w - 8));
+    if (app === "demineur") { f.style.left = x + "px"; f.style.top = y + "px"; f.dataset.place = "1"; return; } // largeur adaptée à la grille
     f.style.width = w + "px";
     f.style.left = x + "px";
     f.style.top = y + "px";
@@ -232,7 +233,7 @@
     }
   }
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
+    if (e.key !== "Escape" || e.defaultPrevented) return;
     if (menuOuvert) { const t = $(".menu-titre", menuOuvert); fermerMenus(); t.focus(); return; }
     const f = e.target.closest && e.target.closest(".fenetre");
     if (f && !html.classList.contains("vue-doc") && !(mobile.matches && f.dataset.app === "bienvenue")) fermer(f.dataset.app);
@@ -337,7 +338,8 @@
     "8.8.8.8": ["dns.google", "8.8.8.8"], google: ["dns.google", "8.8.8.8"], "dns.google": ["dns.google", "8.8.8.8"],
     stage: ["stage.votre-entreprise.fr", "203.0.113.42"], "stage.votre-entreprise.fr": ["stage.votre-entreprise.fr", "203.0.113.42"],
   };
-  const APPS = { profil: "profil", "profil.txt": "profil", parcours: "parcours", competences: "competences", "compétences": "competences", realisations: "realisations", "réalisations": "realisations", stages: "stages", stage: "stages", veille: "veille", contact: "contact", apropos: "apropos", "a-propos": "apropos", corbeille: "corbeille", bienvenue: "bienvenue", terminal: "terminal" };
+  const APPS = { profil: "profil", "profil.txt": "profil", parcours: "parcours", competences: "competences", "compétences": "competences", realisations: "realisations", "réalisations": "realisations", stages: "stages", stage: "stages", veille: "veille", contact: "contact", apropos: "apropos", "a-propos": "apropos", corbeille: "corbeille", bienvenue: "bienvenue", terminal: "terminal",
+    photos: "photos", galerie: "photos", "calc-ip": "calc-ip", calc: "calc-ip", calculatrice: "calc-ip", tickets: "tickets", ticket: "tickets", glpi: "tickets", demineur: "demineur", "démineur": "demineur", applications: "applications", apps: "applications" };
   const ms = (ext) => (ext ? 11 + Math.random() * 6 : 0.3 + Math.random() * 0.9).toFixed(1);
 
   const C = {
@@ -355,6 +357,8 @@
   <span class="t-cmd">ipconfig</span>          configuration réseau
   <span class="t-cmd">traceroute</span> [hôte] chemin jusqu’à un hôte
   <span class="t-cmd">nmap</span>              scanner le labo 192.168.10.0/24
+  <span class="t-cmd">ipcalc</span> [ip/cidr]  calculer un réseau (ex. ipcalc 172.16.5.4/20)
+  <span class="t-cmd">open</span> demineur     faire une pause (aussi : photos, tickets, calc)
   <span class="t-cmd">visite</span>            visite guidée du portfolio
   <span class="t-cmd">clear</span>             effacer l’écran
 <span class="t-gris">↑ ↓ : historique · Tab : compléter</span>`);
@@ -376,11 +380,11 @@
 <b>Stage</b>      4 à 5 sem. · mai → août
 <span class="nf-couleurs"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>`);
     },
-    ls() { ecrire('<span class="t-info">Profil.txt</span>  <span class="t-cmd">Parcours.app</span>  <span class="t-cmd">Compétences.app</span>  <span class="t-info">Réalisations/</span>  <span class="t-cmd">Stages.app</span>  <span class="t-cmd">Veille.app</span>  <span class="t-cmd">Contact.app</span>  <span class="t-ok">CV.pdf</span>  <span class="t-ok">Fiche-metier.pdf</span>'); },
+    ls() { ecrire('<span class="t-info">Profil.txt</span>  <span class="t-cmd">Parcours.app</span>  <span class="t-cmd">Compétences.app</span>  <span class="t-info">Réalisations/</span>  <span class="t-cmd">Stages.app</span>  <span class="t-cmd">Veille.app</span>  <span class="t-cmd">Contact.app</span>  <span class="t-cmd">Photos.app</span>  <span class="t-cmd">Calculatrice-IP.app</span>  <span class="t-cmd">Tickets.app</span>  <span class="t-cmd">Démineur.app</span>  <span class="t-ok">CV.pdf</span>  <span class="t-ok">Fiche-metier.pdf</span>'); },
     open(args) {
       const cle = (args[0] || "").toLowerCase().replace(/\.app$/, "");
       const app = APPS[cle];
-      if (!app) return ecrire("open : précise une app → profil, parcours, competences, realisations, stages, veille, contact", "t-err");
+      if (!app) return ecrire("open : précise une app → profil, parcours, competences, realisations, stages, veille, contact, photos, calc, tickets, demineur", "t-err");
       ecrire(`Ouverture de ${NOMS[app]}…`, "t-gris");
       ouvrir(app);
     },
@@ -635,6 +639,14 @@ PC-AHMED   192.168.10.50    aucun
       f.style.maxHeight = Math.max(260, H - f.offsetTop - 108) + "px";
     });
   });
+
+  // Petite interface pour les applications de apps.js
+  window.AhmedOS = {
+    ouvrir, fermer, notifier, ecrire,
+    commande(nom, f) { C[nom] = f; },
+    estMobile: () => mobile.matches,
+    reduit,
+  };
 
   demarrage().then(entrerBureau);
 })();
