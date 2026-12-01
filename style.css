@@ -100,9 +100,21 @@ kbd { font: 700 10px/1 var(--mono); padding: 2px 4px; border: 1.5px solid curren
 
 /* ---------- Bureau et icônes ---------- */
 .bureau { position: fixed; top: var(--barre); left: 0; right: 0; bottom: 0; z-index: 1; }
-.icones { position: absolute; left: 16px; top: 16px; display: grid; gap: 6px; }
-.fichiers { position: absolute; right: 16px; top: 16px; display: grid; gap: 6px; }
-@media (max-height: 700px) and (min-width: 761px) { .fichiers { display: none; } }
+/* Colonnes d'icônes : elles passent sur une colonne de plus si l'écran est trop bas */
+.icones, .fichiers {
+  position: absolute; top: 14px; bottom: 14px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 96px; align-content: start; gap: 4px 6px;
+  grid-template-rows: repeat(auto-fill, minmax(var(--ich, 92px), auto));
+}
+.icones { left: 14px; }
+.fichiers { right: 14px; direction: rtl; } /* les colonnes supplémentaires s'ajoutent vers la gauche */
+.fichiers > * { direction: ltr; }
+@media (max-height: 880px) and (min-width: 761px) {
+  .bureau { --ich: 80px; }
+  .ic { padding: 4px 4px 5px; }
+  .ic svg { width: 42px; height: 42px; }
+}
+@media (max-width: 999px) and (min-width: 761px) { .icones, .fichiers { bottom: 96px; } }
 .ic {
   display: grid; justify-items: center; gap: 4px; width: 96px; padding: 6px 4px 7px;
   border: 2px solid transparent; border-radius: 12px; background: none; cursor: pointer; text-decoration: none;
@@ -507,7 +519,7 @@ html:not(.js) .fenetre[data-app="terminal"], html:not(.js) .fenetre[data-app="co
   .sous { font-size: 17px; }
   .autocollant { width: 80px; height: 80px; right: 12px; top: 14px; font-size: 10px; }
   .autocollant b { font-size: 21px; }
-  .icones, .fichiers { position: static; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 4px; }
+  .icones, .fichiers { position: static; grid-auto-flow: row; grid-template-rows: none; grid-auto-columns: auto; direction: ltr; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 4px; }
   .fichiers { margin-top: 10px; }
   .ic { width: auto; font-size: 12px; }
   .ic svg { width: 48px; height: 48px; }
@@ -550,7 +562,6 @@ html:not(.js) .fenetre[data-app="terminal"], html:not(.js) .fenetre[data-app="co
 /* ==========================================================================
    Applications du bureau : Applications, Photos, Calculatrice IP, Tickets, Démineur
    ========================================================================== */
-@media (min-width: 761px) { .ic-mobile { display: none; } }
 
 /* ---------- Applications (lanceur) ---------- */
 .lanceur { padding: 18px; }

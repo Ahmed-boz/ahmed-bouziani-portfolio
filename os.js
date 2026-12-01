@@ -26,9 +26,14 @@
      Fenêtres
      ===================================================================== */
   // Disposition d'accueil : Bienvenue à gauche, terminal et compétences dans la place restante à droite
+  // (les fenêtres se placent entre la colonne d'icônes de gauche et celle de droite)
   function accueil() {
-    const W = bureau.clientWidth, bx = Math.max(124, Math.round(W * 0.09)), bw = Math.round(Math.min(660, Math.max(520, W * 0.46)));
-    return { bx, bw, libre: W - (bx + bw) - 166 };
+    const W = bureau.clientWidth, b = bureau.getBoundingClientRect();
+    const g = $(".icones").getBoundingClientRect(), d = $(".fichiers").getBoundingClientRect();
+    const gauche = g.width ? g.right - b.left : 0, droite = d.width ? b.right - d.left : 0;
+    const bx = Math.max(124, Math.round(gauche + 18)), bw = Math.round(Math.min(660, Math.max(520, W * 0.46)));
+    const marge = Math.round(droite + 22);
+    return { bx, bw, marge, libre: W - (bx + bw) - marge - 24 };
   }
   function placer(f, mode) {
     const app = f.dataset.app, W = bureau.clientWidth, H = bureau.clientHeight, A = accueil();
@@ -36,8 +41,8 @@
     if (mode === "accueil") w = app === "bienvenue" ? A.bw : Math.min(560, Math.max(380, A.libre));
     let x, y;
     if (mode === "accueil" && app === "bienvenue") { x = A.bx; y = 22; }
-    else if (mode === "accueil" && app === "terminal") { x = W - w - 136; y = 14; }
-    else if (mode === "accueil" && app === "competences") { x = W - w - 136; y = Math.round(H * 0.43); }
+    else if (mode === "accueil" && app === "terminal") { x = W - w - A.marge; y = 14; }
+    else if (mode === "accueil" && app === "competences") { x = W - w - A.marge; y = Math.round(H * 0.43); }
     else if (mode === "visite") { x = Math.round((W - w) / 2); y = 18; }
     else { x = Math.round((W - w) / 2 + cascade * 28 - 60); y = 22 + cascade * 26; cascade = (cascade + 1) % 6; }
     x = Math.max(8, Math.min(x, W - w - 8));
@@ -613,7 +618,7 @@ PC-AHMED   192.168.10.50    aucun
     }
     const W = innerWidth, H = innerHeight;
     setTimeout(() => ouvrir("bienvenue", { mode: "accueil", sansHash: true, sansFocus: true }), 140 * d);
-    if (W >= 1100) {
+    if (accueil().libre >= 400) {
       setTimeout(() => {
         ouvrir("terminal", { mode: "accueil", sansHash: true, sansFocus: true });
         setTimeout(() => taper("neofetch"), 650 * d);
