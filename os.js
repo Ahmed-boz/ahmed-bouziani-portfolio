@@ -17,8 +17,8 @@
   const bureau = $("#bureau");
   const fenetres = {};
   $$(".fenetre").forEach((f) => { fenetres[f.dataset.app] = f; });
-  const NOMS = { bienvenue: "Bienvenue", profil: "Profil", parcours: "Parcours", competences: "Compétences", realisations: "Réalisations", stages: "Stages", veille: "Veille", contact: "Contact", terminal: "Terminal", apropos: "À propos", corbeille: "Corbeille", applications: "Applications", photos: "Photos", "calc-ip": "Calculatrice IP", tickets: "Tickets", demineur: "Démineur" };
-  const LARGEURS = { bienvenue: 660, profil: 640, parcours: 620, competences: 640, realisations: 780, stages: 520, veille: 780, contact: 600, terminal: 560, apropos: 450, corbeille: 380, applications: 640, photos: 800, "calc-ip": 600, tickets: 620, demineur: 360 };
+  const NOMS = { bienvenue: "Bienvenue", profil: "Profil", parcours: "Parcours", competences: "Compétences", realisations: "Réalisations", stages: "Stages", veille: "Veille", contact: "Contact", terminal: "Terminal", apropos: "À propos", corbeille: "Corbeille", applications: "Applications", netlab: "NetLab", photos: "Photos", "calc-ip": "Calculatrice IP", tickets: "Tickets", demineur: "Démineur" };
+  const LARGEURS = { bienvenue: 660, profil: 640, parcours: 620, competences: 640, realisations: 780, stages: 520, veille: 780, contact: 600, terminal: 560, apropos: 450, corbeille: 380, applications: 640, netlab: 1060, photos: 800, "calc-ip": 600, tickets: 620, demineur: 360 };
   const CV = "cv-ahmed-bouziani.pdf";
   let zMax = 30, cascade = 0;
 
@@ -28,9 +28,7 @@
   // Disposition d'accueil : Bienvenue à gauche, terminal et compétences dans la place restante à droite
   // (les fenêtres se placent entre la colonne d'icônes de gauche et celle de droite)
   function accueil() {
-    const W = bureau.clientWidth, b = bureau.getBoundingClientRect();
-    const g = $(".icones").getBoundingClientRect(), d = $(".fichiers").getBoundingClientRect();
-    const gauche = g.width ? g.right - b.left : 0, droite = d.width ? b.right - d.left : 0;
+    const W = bureau.clientWidth, { gauche, droite } = bordsIcones();
     const bx = Math.max(124, Math.round(gauche + 18)), bw = Math.round(Math.min(660, Math.max(520, W * 0.46)));
     const marge = Math.round(droite + 22);
     return { bx, bw, marge, libre: W - (bx + bw) - marge - 24 };
@@ -232,6 +230,8 @@
       case "bureau": vueDoc(false); break;
       case "fond": changerFond(); break;
       case "ranger": ranger(); break;
+      case "reorganiser": reorganiserIcones(); break;
+      case "tout-selectionner": choisirIcones(icones.filter((ic) => ic.offsetParent !== null)); break;
       case "fermer-active": { const f = $(".fenetre.active:not([hidden])"); if (f) fermer(f.dataset.app); break; }
       case "redemarrer": location.href = location.pathname + "?boot"; break;
       default: break;
@@ -301,6 +301,183 @@
     dock.addEventListener("pointerleave", () => appsDock.forEach((a) => a.style.setProperty("--k", "0")));
   }
 
+  /* =====================================================================
+     Icônes du bureau : on les déplace (alignées sur une grille) et on en
+     sélectionne plusieurs au lasso, comme sur Windows
+     ===================================================================== */
+  const icones = $$(".icones .ic, .fichiers .ic");
+  const CLE_ICONES = "ahmedos-icones", PAS_X = 104, PAS_Y = 96, ORIGINE = 14;
+  const cleIcone = (ic) => ic.dataset.ouvrir || ic.getAttribute("href");
+  const positions = new Map();
+  let selectionIcones = new Set(), geste = null, ignorerClicJusqua = 0;
+  const lasso = document.createElement("div");
+  lasso.className = "lasso";
+  lasso.hidden = true;
+  bureau.appendChild(lasso);
+  icones.forEach((ic) => ic.setAttribute("draggable", "false"));
+  const iconesLibres = () => !mobile.matches && !html.classList.contains("vue-doc");
+  function bordsIcones() { // largeur occupée par les icônes à gauche et à droite de l'écran
+    const b = bureau.getBoundingClientRect(), W = b.width;
+    let gauche = 0, droite = 0;
+    icones.forEach((ic) => {
+      const r = ic.getBoundingClientRect();
+      if (!r.width) return;
+      const x = r.left - b.left;
+      if (x + r.width / 2 < W / 2) gauche = Math.max(gauche, x + r.width); else droite = Math.max(droite, W - x);
+    });
+    return { gauche, droite };
+  }
+  function lirePositions() { try { return JSON.parse(memo.lire(CLE_ICONES) || "null"); } catch (e) { return null; } }
+  function sauverPositions() {
+    const o = {};
+    positions.forEach((p, ic) => { o[cleIcone(ic)] = p; });
+    memo.ecrire(CLE_ICONES, JSON.stringify(o));
+  }
+  function poser(ic) { const [x, y] = positions.get(ic); ic.style.left = x + "px"; ic.style.top = y + "px"; }
+  function disposerIcones() {
+    if (!iconesLibres()) {
+      html.classList.remove("icones-libres");
+      icones.forEach((ic) => { ic.style.left = ""; ic.style.top = ""; });
+      return;
+    }
+    // disposition par défaut (les colonnes) mesurée, puis positions enregistrées par le visiteur
+    html.classList.remove("icones-libres");
+    const b = bureau.getBoundingClientRect();
+    const defaut = new Map(icones.map((ic) => { const r = ic.getBoundingClientRect(); return [ic, [Math.round(r.left - b.left), Math.round(r.top - b.top)]]; }));
+    html.classList.add("icones-libres");
+    const sauvees = lirePositions() || {}, W = bureau.clientWidth, H = bureau.clientHeight;
+    icones.forEach((ic) => {
+      const s = sauvees[cleIcone(ic)];
+      positions.set(ic, s ? [Math.max(0, Math.min(s[0], W - ic.offsetWidth)), Math.max(0, Math.min(s[1], H - ic.offsetHeight))] : defaut.get(ic));
+      poser(ic);
+    });
+  }
+  function choisirIcones(liste) {
+    selectionIcones = new Set(liste);
+    icones.forEach((ic) => ic.classList.toggle("selectionnee", selectionIcones.has(ic)));
+  }
+  function animerVers(ic) {
+    if (reduit) return poser(ic);
+    ic.classList.add("aimant");
+    poser(ic);
+    setTimeout(() => ic.classList.remove("aimant"), 240);
+  }
+  function aimanter(liste) { // aligne les icônes déplacées sur la grille, sans chevauchement
+    const W = bureau.clientWidth, H = bureau.clientHeight;
+    const cols = Math.max(1, Math.floor((W - ORIGINE) / PAS_X)), lignes = Math.max(1, Math.floor((H - ORIGINE - 10) / PAS_Y));
+    const cellule = ([x, y]) => [Math.min(cols - 1, Math.max(0, Math.round((x - ORIGINE) / PAS_X))), Math.min(lignes - 1, Math.max(0, Math.round((y - ORIGINE) / PAS_Y)))];
+    const prises = new Set();
+    icones.forEach((ic) => { if (!liste.includes(ic) && ic.offsetParent !== null) prises.add(cellule(positions.get(ic)).join(",")); });
+    liste.forEach((ic) => {
+      let [c, l] = cellule(positions.get(ic));
+      if (prises.has(c + "," + l)) {
+        let meilleur = null;
+        for (let r = 1; r < Math.max(cols, lignes) && !meilleur; r++) {
+          for (let dc = -r; dc <= r; dc++) for (let dl = -r; dl <= r; dl++) {
+            const nc = c + dc, nl = l + dl;
+            if (Math.max(Math.abs(dc), Math.abs(dl)) !== r || nc < 0 || nl < 0 || nc >= cols || nl >= lignes || prises.has(nc + "," + nl)) continue;
+            if (!meilleur || Math.hypot(dc, dl) < Math.hypot(meilleur[0] - c, meilleur[1] - l)) meilleur = [nc, nl];
+          }
+        }
+        if (meilleur) [c, l] = meilleur;
+      }
+      prises.add(c + "," + l);
+      positions.set(ic, [ORIGINE + c * PAS_X, ORIGINE + l * PAS_Y]);
+      animerVers(ic);
+    });
+  }
+  function reorganiserIcones() {
+    try { localStorage.removeItem(CLE_ICONES); } catch (e) { /* stockage indisponible */ }
+    const avant = new Map(icones.map((ic) => [ic, positions.get(ic)]));
+    disposerIcones();
+    icones.forEach((ic) => { const p = avant.get(ic); if (p && !reduit) { ic.style.left = p[0] + "px"; ic.style.top = p[1] + "px"; void ic.offsetWidth; animerVers(ic); } });
+    choisirIcones([]);
+  }
+  bureau.addEventListener("pointerdown", (e) => {
+    if (!iconesLibres() || e.button !== 0) return;
+    const ic = e.target.closest(".ic");
+    const ajout = e.ctrlKey || e.metaKey || e.shiftKey;
+    if (ic && icones.includes(ic)) {
+      const groupe = selectionIcones.has(ic) ? [...selectionIcones] : [ic];
+      geste = { type: "icone", ic, id: e.pointerId, x0: e.clientX, y0: e.clientY, bouge: false, depart: new Map(groupe.map((i) => [i, positions.get(i).slice()])) };
+      ic.setPointerCapture(e.pointerId);
+      return;
+    }
+    if (e.target !== bureau) return;
+    e.preventDefault();
+    if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+    if (!ajout) choisirIcones([]);
+    const b = bureau.getBoundingClientRect();
+    geste = { type: "lasso", id: e.pointerId, x0: e.clientX - b.left, y0: e.clientY - b.top, base: new Set(selectionIcones), bouge: false };
+    bureau.setPointerCapture(e.pointerId);
+  });
+  bureau.addEventListener("pointermove", (e) => {
+    if (!geste || e.pointerId !== geste.id) return;
+    if (geste.type === "icone") {
+      const dx = e.clientX - geste.x0, dy = e.clientY - geste.y0;
+      if (!geste.bouge && Math.hypot(dx, dy) < 5) return;
+      if (!geste.bouge) {
+        geste.bouge = true;
+        if (!selectionIcones.has(geste.ic)) choisirIcones([geste.ic]);
+        geste.depart.forEach((p, ic) => ic.classList.add("en-deplacement"));
+      }
+      const W = bureau.clientWidth, H = bureau.clientHeight;
+      geste.depart.forEach(([x, y], ic) => {
+        positions.set(ic, [Math.max(0, Math.min(x + dx, W - ic.offsetWidth)), Math.max(0, Math.min(y + dy, H - ic.offsetHeight))]);
+        poser(ic);
+      });
+      return;
+    }
+    const b = bureau.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+    if (!geste.bouge && Math.hypot(x - geste.x0, y - geste.y0) < 4) return;
+    geste.bouge = true;
+    const gx = Math.min(x, geste.x0), gy = Math.min(y, geste.y0), w = Math.abs(x - geste.x0), h = Math.abs(y - geste.y0);
+    lasso.style.left = gx + "px"; lasso.style.top = gy + "px"; lasso.style.width = w + "px"; lasso.style.height = h + "px";
+    lasso.hidden = false;
+    const choix = new Set(geste.base);
+    icones.forEach((ic) => {
+      if (ic.offsetParent === null) return;
+      const [ix, iy] = positions.get(ic);
+      if (ix < gx + w && ix + ic.offsetWidth > gx && iy < gy + h && iy + ic.offsetHeight > gy) choix.add(ic);
+    });
+    choisirIcones([...choix]);
+  });
+  const finGeste = (e) => {
+    if (!geste || e.pointerId !== geste.id) return;
+    if (geste.type === "icone" && geste.bouge) {
+      const deplacees = [...geste.depart.keys()];
+      deplacees.forEach((ic) => ic.classList.remove("en-deplacement"));
+      aimanter(deplacees);
+      sauverPositions();
+      ignorerClicJusqua = performance.now() + 400;
+    }
+    if (geste.type === "lasso") lasso.hidden = true;
+    geste = null;
+  };
+  bureau.addEventListener("pointerup", finGeste);
+  bureau.addEventListener("pointercancel", finGeste);
+  // après un glisser, le clic ne doit pas ouvrir l'app ; Ctrl/Cmd/Maj + clic = ajouter à la sélection
+  addEventListener("click", (e) => {
+    const ic = e.target.closest && e.target.closest(".ic");
+    if (!ic || !icones.includes(ic)) return;
+    if (performance.now() < ignorerClicJusqua) { e.preventDefault(); e.stopPropagation(); return; }
+    if (iconesLibres() && (e.ctrlKey || e.metaKey || e.shiftKey)) {
+      e.preventDefault(); e.stopPropagation();
+      const s = new Set(selectionIcones);
+      if (s.has(ic)) s.delete(ic); else s.add(ic);
+      choisirIcones([...s]);
+      return;
+    }
+    if (iconesLibres()) choisirIcones([ic]);
+  }, true);
+  document.addEventListener("keydown", (e) => {
+    if (!iconesLibres() || e.target.closest && e.target.closest("input, textarea, select, .fenetre")) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a") { e.preventDefault(); choisirIcones(icones.filter((ic) => ic.offsetParent !== null)); }
+    else if (e.key === "Escape" && selectionIcones.size) choisirIcones([]);
+  });
+  disposerIcones();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!lirePositions()) disposerIcones(); });
+
   /* ---------- Notifications ---------- */
   const zoneNotifs = $(".notifs");
   function notifier({ titre, texte, action: agir }) {
@@ -344,7 +521,8 @@
     stage: ["stage.votre-entreprise.fr", "203.0.113.42"], "stage.votre-entreprise.fr": ["stage.votre-entreprise.fr", "203.0.113.42"],
   };
   const APPS = { profil: "profil", "profil.txt": "profil", parcours: "parcours", competences: "competences", "compétences": "competences", realisations: "realisations", "réalisations": "realisations", stages: "stages", stage: "stages", veille: "veille", contact: "contact", apropos: "apropos", "a-propos": "apropos", corbeille: "corbeille", bienvenue: "bienvenue", terminal: "terminal",
-    photos: "photos", galerie: "photos", "calc-ip": "calc-ip", calc: "calc-ip", calculatrice: "calc-ip", tickets: "tickets", ticket: "tickets", glpi: "tickets", demineur: "demineur", "démineur": "demineur", applications: "applications", apps: "applications" };
+    photos: "photos", galerie: "photos", "calc-ip": "calc-ip", calc: "calc-ip", calculatrice: "calc-ip", tickets: "tickets", ticket: "tickets", glpi: "tickets", demineur: "demineur", "démineur": "demineur", applications: "applications", apps: "applications",
+    netlab: "netlab", "packet-tracer": "netlab", packettracer: "netlab", simulateur: "netlab", labo: "netlab" };
   const ms = (ext) => (ext ? 11 + Math.random() * 6 : 0.3 + Math.random() * 0.9).toFixed(1);
 
   const C = {
@@ -363,6 +541,7 @@
   <span class="t-cmd">traceroute</span> [hôte] chemin jusqu’à un hôte
   <span class="t-cmd">nmap</span>              scanner le labo 192.168.10.0/24
   <span class="t-cmd">ipcalc</span> [ip/cidr]  calculer un réseau (ex. ipcalc 172.16.5.4/20)
+  <span class="t-cmd">open</span> netlab       mon simulateur réseau (façon Packet Tracer)
   <span class="t-cmd">open</span> demineur     faire une pause (aussi : photos, tickets, calc)
   <span class="t-cmd">visite</span>            visite guidée du portfolio
   <span class="t-cmd">clear</span>             effacer l’écran
@@ -385,7 +564,7 @@
 <b>Stage</b>      4 à 5 sem. · mai → août
 <span class="nf-couleurs"><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div>`);
     },
-    ls() { ecrire('<span class="t-info">Profil.txt</span>  <span class="t-cmd">Parcours.app</span>  <span class="t-cmd">Compétences.app</span>  <span class="t-info">Réalisations/</span>  <span class="t-cmd">Stages.app</span>  <span class="t-cmd">Veille.app</span>  <span class="t-cmd">Contact.app</span>  <span class="t-cmd">Photos.app</span>  <span class="t-cmd">Calculatrice-IP.app</span>  <span class="t-cmd">Tickets.app</span>  <span class="t-cmd">Démineur.app</span>  <span class="t-ok">CV.pdf</span>  <span class="t-ok">Fiche-metier.pdf</span>'); },
+    ls() { ecrire('<span class="t-info">Profil.txt</span>  <span class="t-cmd">Parcours.app</span>  <span class="t-cmd">Compétences.app</span>  <span class="t-info">Réalisations/</span>  <span class="t-cmd">Stages.app</span>  <span class="t-cmd">Veille.app</span>  <span class="t-cmd">Contact.app</span>  <span class="t-cmd">NetLab.app</span>  <span class="t-cmd">Photos.app</span>  <span class="t-cmd">Calculatrice-IP.app</span>  <span class="t-cmd">Tickets.app</span>  <span class="t-cmd">Démineur.app</span>  <span class="t-ok">CV.pdf</span>  <span class="t-ok">Fiche-metier.pdf</span>'); },
     open(args) {
       const cle = (args[0] || "").toLowerCase().replace(/\.app$/, "");
       const app = APPS[cle];
@@ -511,7 +690,7 @@ PC-AHMED   192.168.10.50    aucun
   /* =====================================================================
      Visite guidée
      ===================================================================== */
-  const VISITE = ["profil", "parcours", "competences", "realisations", "stages", "veille", "contact"];
+  const VISITE = ["profil", "parcours", "competences", "realisations", "netlab", "stages", "veille", "contact"];
   const barreV = $(".visite");
   let etape = -1;
   function demarrerVisite() {
@@ -628,13 +807,18 @@ PC-AHMED   192.168.10.50    aucun
     if (cibleHash) setTimeout(() => ouvrir(cibleHash, { sansHash: true }), 800 * d);
     setTimeout(() => { if (fenetres.bienvenue && !fenetres.bienvenue.hidden && !cibleHash) premierPlan(fenetres.bienvenue); }, 900 * d);
     setTimeout(notifStage, 2300 * d);
+    setTimeout(() => notifier({ titre: "Nouveau : NetLab", texte: "Mon mini simulateur réseau : câble, configure et pingue ton propre réseau.", action: () => ouvrir("netlab") }), 6000 * d);
   }
 
   mobile.addEventListener("change", () => {
+    disposerIcones();
     $$(".fenetre").forEach((f) => { if (!mobile.matches && !f.hidden && !f.dataset.place) placer(f); });
     majEtat();
   });
+  let attenteIcones = 0;
   addEventListener("resize", () => {
+    clearTimeout(attenteIcones);
+    attenteIcones = setTimeout(disposerIcones, 150);
     if (mobile.matches) return;
     const W = bureau.clientWidth, H = bureau.clientHeight;
     $$(".fenetre").forEach((f) => {

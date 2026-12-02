@@ -22,7 +22,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -43,6 +43,11 @@
   <symbol id="i-mine" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="7" fill="currentColor" stroke="#141218" stroke-width="2.6"/><path d="M24 10v28M10 24h28M14.5 14.5l19 19M33.5 14.5l-19 19" stroke="#141218" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="9" fill="#141218"/><circle cx="21" cy="21" r="2.6" fill="#FFF8EC"/></symbol>
   <symbol id="i-photos" viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="4" fill="#FFF8EC" stroke="#141218" stroke-width="2.6"/><rect x="8.5" y="12.5" width="31" height="23" rx="2" fill="currentColor" stroke="#141218" stroke-width="2"/><circle cx="31" cy="19" r="3.5" fill="#FFD23F" stroke="#141218" stroke-width="2"/><path d="M8.5 35.5l9-10 7 7 4-4 11 7z" fill="#19C59A" stroke="#141218" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="i-apps" viewBox="0 0 48 48"><g stroke="#141218" stroke-width="2.4"><rect x="5" y="5" width="16" height="16" rx="4" fill="#FF6A3D"/><rect x="27" y="5" width="16" height="16" rx="4" fill="#3B6BFF"/><rect x="5" y="27" width="16" height="16" rx="4" fill="#FFD23F"/><rect x="27" y="27" width="16" height="16" rx="4" fill="#19C59A"/></g></symbol>
+  <symbol id="i-netlab" viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="9" fill="currentColor" stroke="#141218" stroke-width="2.6"/><path d="M13 34L24 14l11 20z" fill="none" stroke="#141218" stroke-width="2.6" stroke-linejoin="round"/><g stroke="#141218" stroke-width="2.4"><circle cx="24" cy="14" r="5" fill="#FFF8EC"/><circle cx="13" cy="34" r="5" fill="#FFD23F"/><circle cx="35" cy="34" r="5" fill="#19C59A"/></g></symbol>
+  <symbol id="nl-pc" viewBox="0 0 64 52"><rect x="8" y="4" width="48" height="32" rx="4" fill="currentColor" stroke="#141218" stroke-width="2.6"/><rect x="13" y="9" width="38" height="22" rx="2" fill="#16131F" stroke="#141218" stroke-width="2"/><path d="M18 16h12M18 22h20" stroke="#19C59A" stroke-width="2.4" stroke-linecap="round"/><path d="M28 36v6h8v-6" fill="#FFF8EC" stroke="#141218" stroke-width="2.4" stroke-linejoin="round"/><rect x="18" y="42" width="28" height="6" rx="2" fill="#FFF8EC" stroke="#141218" stroke-width="2.4"/></symbol>
+  <symbol id="nl-serveur" viewBox="0 0 64 52"><rect x="17" y="2" width="30" height="48" rx="4" fill="currentColor" stroke="#141218" stroke-width="2.6"/><g fill="#FFF8EC" stroke="#141218" stroke-width="2"><rect x="22" y="8" width="20" height="6" rx="1.5"/><rect x="22" y="18" width="20" height="6" rx="1.5"/><rect x="22" y="28" width="20" height="6" rx="1.5"/></g><circle cx="39" cy="43" r="2.6" fill="#141218"/><circle cx="31" cy="43" r="2.6" fill="#FFF8EC" stroke="#141218" stroke-width="1.6"/></symbol>
+  <symbol id="nl-switch" viewBox="0 0 64 52"><rect x="2" y="14" width="60" height="24" rx="5" fill="currentColor" stroke="#141218" stroke-width="2.6"/><g fill="#FFF8EC" stroke="#141218" stroke-width="1.8"><rect x="8" y="20" width="7" height="6" rx="1"/><rect x="18" y="20" width="7" height="6" rx="1"/><rect x="28" y="20" width="7" height="6" rx="1"/><rect x="38" y="20" width="7" height="6" rx="1"/><rect x="48" y="20" width="7" height="6" rx="1"/></g><path d="M9 31.5h45" stroke="#FFF8EC" stroke-width="2" stroke-linecap="round" stroke-dasharray="2.5 3.5"/></symbol>
+  <symbol id="nl-routeur" viewBox="0 0 64 52"><path d="M6 19v14c0 6 11.6 10.5 26 10.5S58 39 58 33V19" fill="currentColor" stroke="#141218" stroke-width="2.6"/><ellipse cx="32" cy="19" rx="26" ry="10" fill="#FFF8EC" stroke="#141218" stroke-width="2.6"/><path d="M19 19h26M39 14.5l6 4.5-6 4.5M25 14.5L19 19l6 4.5" fill="none" stroke="#141218" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-corbeille" viewBox="0 0 48 48"><path d="M12 13h24l-2.5 30h-19z" fill="currentColor" stroke="#141218" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 13h32M19 7h10v6M20 20v16M28 20v16" fill="none" stroke="#141218" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -87,6 +92,8 @@
       <div class="menu-liste" role="menu" hidden>
         <button role="menuitem" type="button" data-action="fond">Fond d’écran suivant</button>
         <button role="menuitem" type="button" data-action="ranger">Ranger les fenêtres</button>
+        <button role="menuitem" type="button" data-action="reorganiser">Réorganiser les icônes</button>
+        <button role="menuitem" type="button" data-action="tout-selectionner">Sélectionner toutes les icônes <kbd>Ctrl A</kbd></button>
         <button role="menuitem" type="button" data-action="vue-doc">Version document</button>
       </div>
     </div>
@@ -102,6 +109,7 @@
         <button role="menuitem" type="button" data-ouvrir="contact">Contact</button>
         <hr>
         <button role="menuitem" type="button" data-ouvrir="applications">Toutes les applications</button>
+        <button role="menuitem" type="button" data-ouvrir="netlab">NetLab (simulateur réseau)</button>
         <button role="menuitem" type="button" data-ouvrir="photos">Photos</button>
         <button role="menuitem" type="button" data-ouvrir="calc-ip">Calculatrice IP</button>
         <button role="menuitem" type="button" data-ouvrir="tickets">Tickets</button>
@@ -111,6 +119,8 @@
     <div class="menu">
       <button class="menu-titre" type="button" aria-haspopup="true" aria-expanded="false">Réseau</button>
       <div class="menu-liste" role="menu" hidden>
+        <button role="menuitem" type="button" data-ouvrir="netlab">NetLab : simulateur réseau</button>
+        <hr>
         <button role="menuitem" type="button" data-action="cmd:ipconfig">Configuration IP</button>
         <button role="menuitem" type="button" data-action="cmd:ping srv-ad">Ping SRV-AD</button>
         <button role="menuitem" type="button" data-action="cmd:nmap 192.168.10.0/24">Scanner le labo</button>
@@ -150,6 +160,7 @@
     <button class="ic" type="button" data-ouvrir="applications" style="--c:#FFF8EC; --i:7"><svg aria-hidden="true"><use href="#i-apps"/></svg><span>Applications</span></button>
   </nav>
   <div class="fichiers">
+    <button class="ic" type="button" data-ouvrir="netlab" style="--c:#FF6A3D; --i:8"><svg aria-hidden="true"><use href="#i-netlab"/></svg><span>NetLab</span></button>
     <button class="ic" type="button" data-ouvrir="photos" style="--c:#8E6CFF; --i:8"><svg aria-hidden="true"><use href="#i-photos"/></svg><span>Photos</span></button>
     <button class="ic" type="button" data-ouvrir="calc-ip" style="--c:#3CC8FF; --i:9"><svg aria-hidden="true"><use href="#i-calc"/></svg><span>Calculatrice IP</span></button>
     <button class="ic" type="button" data-ouvrir="tickets" style="--c:#FFD23F; --i:10"><svg aria-hidden="true"><use href="#i-ticket"/></svg><span>Tickets</span></button>
@@ -171,8 +182,9 @@
         <button class="bt bt-noir" type="button" data-action="visite">▶ Lancer la visite</button>
         <button class="bt" type="button" data-ouvrir="contact">✉ Me contacter</button>
         <a class="bt bt-lien" href="cv-ahmed-bouziani.pdf" target="_blank" rel="noopener">Mon CV ↗</a>
+        <button class="bt bt-netlab" type="button" data-ouvrir="netlab"><svg class="bt-ico" aria-hidden="true"><use href="#i-netlab"/></svg>NetLab</button>
       </div>
-      <p class="astuce">Clique sur les icônes, déplace les fenêtres ou tape <code>help</code> dans le terminal. Pressé ? <button class="lien" type="button" data-action="vue-doc">Version document</button></p>
+      <p class="astuce"><b class="nouveau">Nouveau</b> NetLab, mon mini simulateur réseau : câble, configure et pingue ton propre réseau. Sinon, clique sur les icônes ou tape <code>help</code> dans le terminal. Pressé ? <button class="lien" type="button" data-action="vue-doc">Version document</button></p>
       <div class="autocollant" aria-hidden="true"><span><b>1re</b>année<br>en cours</span></div>
     </div>
   </section>
@@ -502,6 +514,48 @@
     <div class="f-corps corbeille"><svg aria-hidden="true" style="--c:#D9D3F5"><use href="#i-corbeille"/></svg><p><b>La corbeille est vide.</b></p><p>Ici, rien n’est à jeter : chaque étape du parcours compte.</p></div>
   </section>
 
+  <!-- ========== NETLAB ========== -->
+  <section class="fenetre f-orange" id="netlab" data-app="netlab" role="dialog" aria-labelledby="t-netlab" hidden>
+    <header class="f-barre"><div class="f-boutons"><button class="f-fermer" type="button" aria-label="Fermer NetLab"></button><button class="f-reduire" type="button" aria-label="Réduire NetLab"></button><button class="f-agrandir" type="button" aria-label="Agrandir NetLab"></button></div><i class="rayures"></i><h2 class="f-titre" id="t-netlab">NetLab · simulateur réseau</h2><i class="rayures"></i></header>
+    <div class="nl-outils" role="toolbar" aria-label="Outils de NetLab">
+      <div class="nl-groupe" role="group" aria-label="Ajouter un équipement">
+        <button type="button" class="nl-ajout" data-type="pc"><svg aria-hidden="true" style="color:#FFD23F"><use href="#nl-pc"/></svg>+ PC</button>
+        <button type="button" class="nl-ajout" data-type="serveur"><svg aria-hidden="true" style="color:#19C59A"><use href="#nl-serveur"/></svg>+ Serveur</button>
+        <button type="button" class="nl-ajout" data-type="switch"><svg aria-hidden="true" style="color:#3B6BFF"><use href="#nl-switch"/></svg>+ Switch</button>
+        <button type="button" class="nl-ajout" data-type="routeur"><svg aria-hidden="true" style="color:#FF6A3D"><use href="#nl-routeur"/></svg>+ Routeur</button>
+      </div>
+      <div class="nl-groupe" role="group" aria-label="Outil">
+        <button type="button" class="nl-outil" data-outil="deplacer" aria-pressed="true">✋ Déplacer</button>
+        <button type="button" class="nl-outil" data-outil="cable" aria-pressed="false">🔌 Câble</button>
+      </div>
+      <div class="nl-groupe nl-droite">
+        <select class="nl-scenario" aria-label="Scénario">
+          <option value="labo">Mon labo</option>
+          <option value="defi1">Défi 1 · Premier réseau</option>
+          <option value="defi2">Défi 2 · Deux réseaux</option>
+          <option value="defi3">Défi 3 · Trouve la panne</option>
+          <option value="vide">Plan vide</option>
+        </select>
+        <button type="button" class="nl-reset" title="Recommencer le scénario" aria-label="Recommencer le scénario">↺</button>
+      </div>
+    </div>
+    <div class="nl-defi" hidden><span class="nl-defi-tag"></span><div class="nl-defi-texte"><p></p><p class="nl-indice-texte" hidden></p></div><button type="button" class="nl-indice">Indice</button><button type="button" class="nl-suivant" hidden>Défi suivant ›</button></div>
+    <div class="f-corps nl-corps">
+      <div class="nl-zone">
+        <svg class="nl-plan" viewBox="0 0 960 560" aria-label="Plan du réseau : glisse les équipements, relie-les avec l’outil Câble">
+          <defs><pattern id="nl-grille" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="rgba(20,18,24,.2)"/></pattern></defs>
+          <rect class="nl-fond" width="960" height="560" fill="url(#nl-grille)"/>
+          <g class="nl-cables"></g>
+          <line class="nl-elastique" x1="0" y1="0" x2="0" y2="0" style="display:none"/>
+          <g class="nl-equipements"></g>
+          <g class="nl-paquets"></g>
+        </svg>
+        <ol class="nl-journal" aria-live="polite" aria-label="Événements réseau"></ol>
+      </div>
+      <aside class="nl-panneau" aria-label="Propriétés de l’équipement"></aside>
+    </div>
+  </section>
+
   <!-- ========== DÉMINEUR ========== -->
   <section class="fenetre f-vert" id="demineur" data-app="demineur" role="dialog" aria-labelledby="t-demineur" hidden>
     <header class="f-barre"><div class="f-boutons"><button class="f-fermer" type="button" aria-label="Fermer le Démineur"></button><button class="f-reduire" type="button" aria-label="Réduire le Démineur"></button><button class="f-agrandir" type="button" aria-label="Agrandir le Démineur"></button></div><i class="rayures"></i><h2 class="f-titre" id="t-demineur">Démineur</h2><i class="rayures"></i></header>
@@ -533,6 +587,7 @@
         <button class="lanceur-app" type="button" data-ouvrir="stages" style="--c:#8E6CFF"><svg aria-hidden="true"><use href="#i-antenne"/></svg><b>Stages</b><span>Ma recherche</span></button>
         <button class="lanceur-app" type="button" data-ouvrir="veille" style="--c:#3CC8FF"><svg aria-hidden="true"><use href="#i-globe"/></svg><b>Veille</b><span>Mes collections</span></button>
         <button class="lanceur-app" type="button" data-ouvrir="contact" style="--c:#FF6A3D"><svg aria-hidden="true"><use href="#i-enveloppe"/></svg><b>Contact</b><span>Me joindre</span></button>
+        <button class="lanceur-app" type="button" data-ouvrir="netlab" style="--c:#FF6A3D"><svg aria-hidden="true"><use href="#i-netlab"/></svg><b>NetLab</b><span>Simulateur réseau</span></button>
         <button class="lanceur-app" type="button" data-ouvrir="photos" style="--c:#8E6CFF"><svg aria-hidden="true"><use href="#i-photos"/></svg><b>Photos</b><span>La galerie</span></button>
         <button class="lanceur-app" type="button" data-ouvrir="calc-ip" style="--c:#3CC8FF"><svg aria-hidden="true"><use href="#i-calc"/></svg><b>Calculatrice IP</b><span>Réseaux et masques</span></button>
         <button class="lanceur-app" type="button" data-ouvrir="tickets" style="--c:#FFD23F"><svg aria-hidden="true"><use href="#i-ticket"/></svg><b>Tickets</b><span>Ouvrir une demande</span></button>
@@ -559,6 +614,7 @@
   <button class="app masque-mobile" type="button" data-ouvrir="veille" style="--c:#3CC8FF"><svg aria-hidden="true"><use href="#i-globe"/></svg><span class="bulle">Veille</span></button>
   <button class="app" type="button" data-ouvrir="contact" style="--c:#FF6A3D"><svg aria-hidden="true"><use href="#i-enveloppe"/></svg><span class="bulle">Contact</span></button>
   <i class="sep masque-mobile" aria-hidden="true"></i>
+  <button class="app masque-mobile" type="button" data-ouvrir="netlab" style="--c:#FF6A3D"><svg aria-hidden="true"><use href="#i-netlab"/></svg><span class="bulle">NetLab</span></button>
   <button class="app masque-mobile" type="button" data-ouvrir="photos" style="--c:#8E6CFF"><svg aria-hidden="true"><use href="#i-photos"/></svg><span class="bulle">Photos</span></button>
   <button class="app masque-mobile" type="button" data-ouvrir="calc-ip" style="--c:#3CC8FF"><svg aria-hidden="true"><use href="#i-calc"/></svg><span class="bulle">Calculatrice IP</span></button>
   <button class="app masque-mobile" type="button" data-ouvrir="tickets" style="--c:#FFD23F"><svg aria-hidden="true"><use href="#i-ticket"/></svg><span class="bulle">Tickets</span></button>
@@ -567,7 +623,8 @@
   <button class="app" type="button" data-ouvrir="terminal"><svg aria-hidden="true"><use href="#i-terminal"/></svg><span class="bulle">Terminal</span></button>
 </nav>
 
-<script src="os.js?v=4"></script>
-<script src="apps.js?v=4"></script>
+<script src="os.js?v=5"></script>
+<script src="apps.js?v=5"></script>
+<script src="netlab.js?v=5"></script>
 </body>
 </html>
