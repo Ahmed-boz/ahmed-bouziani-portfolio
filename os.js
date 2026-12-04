@@ -351,6 +351,9 @@
       positions.set(ic, s ? [Math.max(0, Math.min(s[0], W - ic.offsetWidth)), Math.max(0, Math.min(s[1], H - ic.offsetHeight))] : defaut.get(ic));
       poser(ic);
     });
+    // une nouvelle app (absente des positions enregistrées) prend une place libre au lieu de se superposer
+    const nouvelles = Object.keys(sauvees).length ? icones.filter((ic) => !sauvees[cleIcone(ic)]) : [];
+    if (nouvelles.length) aimanter(nouvelles);
   }
   function choisirIcones(liste) {
     selectionIcones = new Set(liste);
