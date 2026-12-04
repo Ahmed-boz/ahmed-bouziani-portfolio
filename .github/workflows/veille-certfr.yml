@@ -1,0 +1,36 @@
+# Veille CERT-FR : toutes les 6 heures, récupère les bulletins du CERT-FR
+# et les publie sur la branche « veille-donnees » (un seul fichier, certfr.json).
+# L'app Radar d'AhmedOS lit ce fichier pour afficher les alertes en direct.
+name: Veille CERT-FR
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: veille-certfr
+
+jobs:
+  recuperer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Récupérer les flux RSS du CERT-FR
+        run: python3 veille/certfr.py "$RUNNER_TEMP/certfr.json"
+
+      - name: Publier sur la branche veille-donnees
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/pub" && cd "$RUNNER_TEMP/pub"
+          git init -q -b veille-donnees
+          cp "$RUNNER_TEMP/certfr.json" .
+          git add certfr.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Veille CERT-FR du $(date -u '+%d/%m/%Y %H:%M') UTC"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" veille-donnees
