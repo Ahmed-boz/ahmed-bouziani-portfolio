@@ -22,7 +22,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 
@@ -49,6 +49,8 @@
   <symbol id="nl-switch" viewBox="0 0 64 52"><rect x="2" y="14" width="60" height="24" rx="5" fill="currentColor" stroke="#141218" stroke-width="2.6"/><g fill="#FFF8EC" stroke="#141218" stroke-width="1.8"><rect x="8" y="20" width="7" height="6" rx="1"/><rect x="18" y="20" width="7" height="6" rx="1"/><rect x="28" y="20" width="7" height="6" rx="1"/><rect x="38" y="20" width="7" height="6" rx="1"/><rect x="48" y="20" width="7" height="6" rx="1"/></g><path d="M9 31.5h45" stroke="#FFF8EC" stroke-width="2" stroke-linecap="round" stroke-dasharray="2.5 3.5"/></symbol>
   <symbol id="nl-routeur" viewBox="0 0 64 52"><path d="M6 19v14c0 6 11.6 10.5 26 10.5S58 39 58 33V19" fill="currentColor" stroke="#141218" stroke-width="2.6"/><ellipse cx="32" cy="19" rx="26" ry="10" fill="#FFF8EC" stroke="#141218" stroke-width="2.6"/><path d="M19 19h26M39 14.5l6 4.5-6 4.5M25 14.5L19 19l6 4.5" fill="none" stroke="#141218" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-radar" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#16131F" stroke="#141218" stroke-width="2.6"/><circle cx="24" cy="24" r="13" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".5"/><circle cx="24" cy="24" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".5"/><path d="M24 24V5.5A18.5 18.5 0 0 1 40 14.75z" fill="currentColor" opacity=".8"/><path d="M24 24L40 14.75" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="31.5" cy="12.5" r="3" fill="#FF6A3D" stroke="#141218" stroke-width="1.4"/><circle cx="15" cy="31" r="2.3" fill="#FFD23F"/></symbol>
+  <symbol id="i-supervision" viewBox="0 0 48 48"><rect x="4" y="5" width="40" height="30" rx="4" fill="#16131F" stroke="#141218" stroke-width="2.6"/><path d="M9.5 26l6.5-7 5.5 4.5 7-10 5 6h5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="11" r="2.6" fill="#19C59A"/><path d="M19 35v5M29 35v5" stroke="#141218" stroke-width="2.6"/><rect x="13" y="40" width="22" height="4.5" rx="2" fill="#FFF8EC" stroke="#141218" stroke-width="2.2"/></symbol>
+  <symbol id="i-baie" viewBox="0 0 48 48"><rect x="9" y="3" width="30" height="42" rx="3" fill="#2B2540" stroke="#141218" stroke-width="2.6"/><g stroke="#141218" stroke-width="1.8"><rect x="13" y="8" width="22" height="7" rx="1.5" fill="currentColor"/><rect x="13" y="18" width="22" height="7" rx="1.5" fill="currentColor"/><rect x="13" y="28" width="22" height="7" rx="1.5" fill="#FFF8EC"/></g><g fill="#19C59A" stroke="#141218" stroke-width="1"><circle cx="31" cy="11.5" r="1.7"/><circle cx="31" cy="21.5" r="1.7"/></g><circle cx="31" cy="31.5" r="1.7" fill="#FF6A3D" stroke="#141218" stroke-width="1"/><path d="M16 11.5h8M16 21.5h8M16 31.5h8" stroke="#141218" stroke-width="1.8" stroke-linecap="round"/><path d="M13.5 40.5h21" stroke="#FFF8EC" stroke-width="1.6" stroke-dasharray="2 2"/></symbol>
   <symbol id="i-corbeille" viewBox="0 0 48 48"><path d="M12 13h24l-2.5 30h-19z" fill="currentColor" stroke="#141218" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 13h32M19 7h10v6M20 20v16M28 20v16" fill="none" stroke="#141218" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -108,6 +110,8 @@
         <button role="menuitem" type="button" data-ouvrir="stages">Stages</button>
         <button role="menuitem" type="button" data-ouvrir="veille">Veille</button>
         <button role="menuitem" type="button" data-ouvrir="radar">Radar CERT-FR (en direct)</button>
+        <button role="menuitem" type="button" data-ouvrir="supervision">Supervision du labo</button>
+        <button role="menuitem" type="button" data-ouvrir="baie">Baie du labo</button>
         <button role="menuitem" type="button" data-ouvrir="contact">Contact</button>
         <hr>
         <button role="menuitem" type="button" data-ouvrir="applications">Toutes les applications</button>
@@ -122,6 +126,8 @@
       <button class="menu-titre" type="button" aria-haspopup="true" aria-expanded="false">Réseau</button>
       <div class="menu-liste" role="menu" hidden>
         <button role="menuitem" type="button" data-ouvrir="netlab">NetLab : simulateur réseau</button>
+        <button role="menuitem" type="button" data-ouvrir="supervision">Supervision (façon Zabbix)</button>
+        <button role="menuitem" type="button" data-ouvrir="baie">Baie de mon labo</button>
         <hr>
         <button role="menuitem" type="button" data-action="cmd:ipconfig">Configuration IP</button>
         <button role="menuitem" type="button" data-action="cmd:ping srv-ad">Ping SRV-AD</button>
@@ -164,6 +170,8 @@
   <div class="fichiers">
     <button class="ic" type="button" data-ouvrir="netlab" style="--c:#FF6A3D; --i:8"><svg aria-hidden="true"><use href="#i-netlab"/></svg><span>NetLab</span></button>
     <button class="ic" type="button" data-ouvrir="radar" style="--c:#19C59A; --i:8"><svg aria-hidden="true"><use href="#i-radar"/></svg><span>Radar</span></button>
+    <button class="ic" type="button" data-ouvrir="supervision" style="--c:#FFD23F; --i:8"><svg aria-hidden="true"><use href="#i-supervision"/></svg><span>Supervision</span></button>
+    <button class="ic" type="button" data-ouvrir="baie" style="--c:#3CC8FF; --i:9"><svg aria-hidden="true"><use href="#i-baie"/></svg><span>Baie</span></button>
     <button class="ic" type="button" data-ouvrir="photos" style="--c:#8E6CFF; --i:8"><svg aria-hidden="true"><use href="#i-photos"/></svg><span>Photos</span></button>
     <button class="ic" type="button" data-ouvrir="calc-ip" style="--c:#3CC8FF; --i:9"><svg aria-hidden="true"><use href="#i-calc"/></svg><span>Calculatrice IP</span></button>
     <button class="ic" type="button" data-ouvrir="tickets" style="--c:#FFD23F; --i:10"><svg aria-hidden="true"><use href="#i-ticket"/></svg><span>Tickets</span></button>
@@ -426,6 +434,56 @@
     </div>
   </section>
 
+  <!-- ========== SUPERVISION ========== -->
+  <section class="fenetre f-jaune" id="supervision" data-app="supervision" role="dialog" aria-labelledby="t-supervision" hidden>
+    <header class="f-barre"><div class="f-boutons"><button class="f-fermer" type="button" aria-label="Fermer Supervision"></button><button class="f-reduire" type="button" aria-label="Réduire Supervision"></button><button class="f-agrandir" type="button" aria-label="Agrandir Supervision"></button></div><i class="rayures"></i><h2 class="f-titre" id="t-supervision">Supervision · AhmedOS Monitor</h2><i class="rayures"></i></header>
+    <div class="f-corps sv-app">
+      <div class="sv-tete">
+        <span class="sv-voyant" aria-hidden="true"></span>
+        <div class="sv-resume"><b id="sv-statut">Démarrage des sondes…</b><span>Sondes toutes les 4 s, seulement quand cette fenêtre est ouverte.</span></div>
+        <button class="sv-pause" type="button" aria-pressed="false">⏸ Pause</button>
+      </div>
+      <section class="sv-bloc">
+        <h3>Internet <span class="sv-tag reel">mesures réelles</span></h3>
+        <p class="sv-aide">Temps de réponse mesuré en direct depuis ton navigateur.</p>
+        <div class="sv-sondes"></div>
+      </section>
+      <section class="sv-bloc">
+        <h3>Mon labo · 192.168.10.0/24 <span class="sv-tag simu">simulation</span></h3>
+        <p class="sv-aide">Clique sur « Panne » pour voir comment la supervision réagit… et regarde la Baie.</p>
+        <div class="sv-hotes"></div>
+      </section>
+      <div class="sv-bas">
+        <section class="sv-bloc sv-problemes"><h3>Problèmes</h3><ol class="sv-journal" aria-live="polite"></ol></section>
+        <section class="sv-bloc sv-poste"><h3>Ton poste <span class="sv-tag reel">réel</span></h3><dl class="sv-agent"></dl><p class="sv-aide">Lu par ton navigateur, rien n’est envoyé.</p></section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BAIE DU LABO ========== -->
+  <section class="fenetre f-noir" id="baie" data-app="baie" role="dialog" aria-labelledby="t-baie" hidden>
+    <header class="f-barre"><div class="f-boutons"><button class="f-fermer" type="button" aria-label="Fermer la baie"></button><button class="f-reduire" type="button" aria-label="Réduire la baie"></button><button class="f-agrandir" type="button" aria-label="Agrandir la baie"></button></div><i class="rayures"></i><h2 class="f-titre" id="t-baie">Baie · Mon labo</h2><i class="rayures"></i></header>
+    <div class="f-corps bi-app">
+      <h3 class="titre-doc">Baie de mon labo</h3>
+      <div class="bi-scene">
+        <div class="bi-armoire">
+          <div class="bi-toit" aria-hidden="true"><span>LABO · VLAN 10</span></div>
+          <div class="bi-rack">
+            <div class="bi-rail" aria-hidden="true"></div>
+            <div class="bi-unites"></div>
+            <div class="bi-rail" aria-hidden="true"></div>
+          </div>
+          <div class="bi-pieds" aria-hidden="true"><i></i><i></i></div>
+        </div>
+        <button class="bi-pc" type="button" data-id="pc-ahmed" aria-label="PC-AHMED : poste client">
+          <span class="bi-ecran"><b>PC-AHMED</b><small>192.168.10.50</small></span><span class="bi-socle"></span>
+        </button>
+        <svg class="bi-cables" aria-hidden="true"></svg>
+      </div>
+      <aside class="bi-fiche" aria-live="polite"></aside>
+    </div>
+  </section>
+
   <!-- ========== CONTACT ========== -->
   <section class="fenetre f-orange" id="contact" data-app="contact" role="dialog" aria-labelledby="t-contact" hidden>
     <header class="f-barre"><div class="f-boutons"><button class="f-fermer" type="button" aria-label="Fermer Contact"></button><button class="f-reduire" type="button" aria-label="Réduire Contact"></button><button class="f-agrandir" type="button" aria-label="Agrandir Contact"></button></div><i class="rayures"></i><h2 class="f-titre" id="t-contact">Courrier · Nouveau message</h2><i class="rayures"></i></header>
@@ -644,6 +702,8 @@
         <button class="lanceur-app" type="button" data-ouvrir="contact" style="--c:#FF6A3D"><svg aria-hidden="true"><use href="#i-enveloppe"/></svg><b>Contact</b><span>Me joindre</span></button>
         <button class="lanceur-app" type="button" data-ouvrir="netlab" style="--c:#FF6A3D"><svg aria-hidden="true"><use href="#i-netlab"/></svg><b>NetLab</b><span>Simulateur réseau</span></button>
         <button class="lanceur-app" type="button" data-ouvrir="radar" style="--c:#19C59A"><svg aria-hidden="true"><use href="#i-radar"/></svg><b>Radar</b><span>Alertes CERT-FR</span></button>
+        <button class="lanceur-app" type="button" data-ouvrir="supervision" style="--c:#FFD23F"><svg aria-hidden="true"><use href="#i-supervision"/></svg><b>Supervision</b><span>Mon labo en direct</span></button>
+        <button class="lanceur-app" type="button" data-ouvrir="baie" style="--c:#3CC8FF"><svg aria-hidden="true"><use href="#i-baie"/></svg><b>Baie</b><span>Mon labo en rack</span></button>
         <button class="lanceur-app" type="button" data-ouvrir="photos" style="--c:#8E6CFF"><svg aria-hidden="true"><use href="#i-photos"/></svg><b>Photos</b><span>La galerie</span></button>
         <button class="lanceur-app" type="button" data-ouvrir="calc-ip" style="--c:#3CC8FF"><svg aria-hidden="true"><use href="#i-calc"/></svg><b>Calculatrice IP</b><span>Réseaux et masques</span></button>
         <button class="lanceur-app" type="button" data-ouvrir="tickets" style="--c:#FFD23F"><svg aria-hidden="true"><use href="#i-ticket"/></svg><b>Tickets</b><span>Ouvrir une demande</span></button>
@@ -672,6 +732,8 @@
   <i class="sep masque-mobile" aria-hidden="true"></i>
   <button class="app masque-mobile" type="button" data-ouvrir="netlab" style="--c:#FF6A3D"><svg aria-hidden="true"><use href="#i-netlab"/></svg><span class="bulle">NetLab</span></button>
   <button class="app masque-mobile" type="button" data-ouvrir="radar" style="--c:#19C59A"><svg aria-hidden="true"><use href="#i-radar"/></svg><span class="bulle">Radar CERT-FR</span></button>
+  <button class="app masque-mobile" type="button" data-ouvrir="supervision" style="--c:#FFD23F"><svg aria-hidden="true"><use href="#i-supervision"/></svg><span class="bulle">Supervision</span></button>
+  <button class="app masque-mobile" type="button" data-ouvrir="baie" style="--c:#3CC8FF"><svg aria-hidden="true"><use href="#i-baie"/></svg><span class="bulle">Baie du labo</span></button>
   <button class="app masque-mobile" type="button" data-ouvrir="photos" style="--c:#8E6CFF"><svg aria-hidden="true"><use href="#i-photos"/></svg><span class="bulle">Photos</span></button>
   <button class="app masque-mobile" type="button" data-ouvrir="calc-ip" style="--c:#3CC8FF"><svg aria-hidden="true"><use href="#i-calc"/></svg><span class="bulle">Calculatrice IP</span></button>
   <button class="app masque-mobile" type="button" data-ouvrir="tickets" style="--c:#FFD23F"><svg aria-hidden="true"><use href="#i-ticket"/></svg><span class="bulle">Tickets</span></button>
@@ -680,9 +742,10 @@
   <button class="app" type="button" data-ouvrir="terminal"><svg aria-hidden="true"><use href="#i-terminal"/></svg><span class="bulle">Terminal</span></button>
 </nav>
 
-<script src="os.js?v=10"></script>
-<script src="apps.js?v=10"></script>
-<script src="netlab.js?v=10"></script>
-<script src="radar.js?v=10"></script>
+<script src="os.js?v=11"></script>
+<script src="apps.js?v=11"></script>
+<script src="netlab.js?v=11"></script>
+<script src="radar.js?v=11"></script>
+<script src="labo.js?v=13"></script>
 </body>
 </html>

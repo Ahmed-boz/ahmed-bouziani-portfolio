@@ -17,8 +17,8 @@
   const bureau = $("#bureau");
   const fenetres = {};
   $$(".fenetre").forEach((f) => { fenetres[f.dataset.app] = f; });
-  const NOMS = { bienvenue: "Bienvenue", profil: "Profil", parcours: "Parcours", competences: "Compétences", realisations: "Réalisations", stages: "Stages", veille: "Veille", contact: "Contact", terminal: "Terminal", apropos: "À propos", corbeille: "Corbeille", applications: "Applications", netlab: "NetLab", radar: "Radar", photos: "Photos", "calc-ip": "Calculatrice IP", tickets: "Tickets", demineur: "Démineur" };
-  const LARGEURS = { bienvenue: 660, profil: 640, parcours: 620, competences: 640, realisations: 780, stages: 520, veille: 780, contact: 600, terminal: 560, apropos: 450, corbeille: 380, applications: 640, netlab: 1060, radar: 820, photos: 800, "calc-ip": 600, tickets: 620, demineur: 360 };
+  const NOMS = { bienvenue: "Bienvenue", profil: "Profil", parcours: "Parcours", competences: "Compétences", realisations: "Réalisations", stages: "Stages", veille: "Veille", contact: "Contact", terminal: "Terminal", apropos: "À propos", corbeille: "Corbeille", applications: "Applications", netlab: "NetLab", radar: "Radar", supervision: "Supervision", baie: "Baie du labo", photos: "Photos", "calc-ip": "Calculatrice IP", tickets: "Tickets", demineur: "Démineur" };
+  const LARGEURS = { bienvenue: 660, profil: 640, parcours: 620, competences: 640, realisations: 780, stages: 520, veille: 780, contact: 600, terminal: 560, apropos: 450, corbeille: 380, applications: 640, netlab: 1060, radar: 820, supervision: 900, baie: 860, photos: 800, "calc-ip": 600, tickets: 620, demineur: 360 };
   const CV = "cv-ahmed-bouziani.pdf";
   let zMax = 30, cascade = 0;
 
@@ -525,7 +525,7 @@
   };
   const APPS = { profil: "profil", "profil.txt": "profil", parcours: "parcours", competences: "competences", "compétences": "competences", realisations: "realisations", "réalisations": "realisations", stages: "stages", stage: "stages", veille: "veille", contact: "contact", apropos: "apropos", "a-propos": "apropos", corbeille: "corbeille", bienvenue: "bienvenue", terminal: "terminal",
     photos: "photos", galerie: "photos", "calc-ip": "calc-ip", calc: "calc-ip", calculatrice: "calc-ip", tickets: "tickets", ticket: "tickets", glpi: "tickets", demineur: "demineur", "démineur": "demineur", applications: "applications", apps: "applications",
-    netlab: "netlab", radar: "radar", alertes: "radar", cert: "radar", "cert-fr": "radar", "packet-tracer": "netlab", packettracer: "netlab", simulateur: "netlab", labo: "netlab" };
+    netlab: "netlab", radar: "radar", supervision: "supervision", zabbix: "supervision", grafana: "supervision", centreon: "supervision", nagios: "supervision", monitor: "supervision", baie: "baie", rack: "baie", serveurs: "baie", alertes: "radar", cert: "radar", "cert-fr": "radar", "packet-tracer": "netlab", packettracer: "netlab", simulateur: "netlab", labo: "netlab" };
   const ms = (ext) => (ext ? 11 + Math.random() * 6 : 0.3 + Math.random() * 0.9).toFixed(1);
 
   const C = {
@@ -547,6 +547,7 @@
   <span class="t-cmd">open</span> netlab       mon simulateur réseau (façon Packet Tracer)
   <span class="t-cmd">open</span> demineur     faire une pause (aussi : photos, tickets, calc)
   <span class="t-cmd">veille</span>            dernières alertes de sécurité (CERT-FR)
+  <span class="t-cmd">open</span> supervision  superviser mon labo (aussi : open baie)
   <span class="t-cmd">visite</span>            visite guidée du portfolio
   <span class="t-cmd">clear</span>             effacer l’écran
 <span class="t-gris">↑ ↓ : historique · Tab : compléter</span>`);
@@ -592,6 +593,16 @@
       if (!h) return ecrire(`ping : ${esc(cible)} : nom ou service inconnu`, "t-err");
       const ext = !h[1].startsWith("192.168") && h[1] !== "127.0.0.1";
       ecrire(`PING ${h[0]} (${h[1]}) 56(84) octets de données.`);
+      const labo = window.AhmedOS.labo, idLabo = h[0].split(".")[0];
+      const coupe = labo && h[1] !== "127.0.0.1" && (ext ? labo.etat("r1") !== "up" : labo.connu(idLabo) && labo.etat(idLabo) !== "up");
+      if (coupe) {
+        for (let n = 1; n <= 4; n++) {
+          await attendre(reduit ? 0 : 420);
+          ecrire(`De 192.168.10.50 icmp_seq=${n} <span class="t-err">Hôte de destination injoignable</span>`);
+        }
+        ecrire(`--- ${h[0]} : 4 paquets transmis, 0 reçu, <span class="t-err">100 % de perte</span>`);
+        return ecrire('<span class="t-gris">→ panne simulée en cours : regarde la Supervision ou la Baie (open supervision)</span>');
+      }
       for (let n = 1; n <= 4; n++) {
         await attendre(reduit ? 0 : 360);
         ecrire(`64 octets de ${h[1]} : icmp_seq=${n} ttl=${ext ? 117 : 64} temps=<span class="t-ok">${ms(ext)} ms</span>`);
@@ -622,14 +633,11 @@
     async nmap() {
       ecrire("Démarrage de Nmap sur 192.168.10.0/24 (256 adresses)…");
       await attendre(reduit ? 0 : 900);
-      ecrire(`<b>HÔTE       ADRESSE IP       PORTS OUVERTS</b>
-R1         192.168.10.1     22/ssh
-SW1        192.168.10.2     22/ssh
-SRV-AD     192.168.10.10    53/dns 389/ldap 445/smb
-SRV-WEB    192.168.10.20    22/ssh 80/http 443/https
-GLPI       192.168.10.30    22/ssh 80/http 443/https
-PC-AHMED   192.168.10.50    aucun
-<span class="t-ok">6 hôtes actifs</span> · simulation de mon labo`);
+      const labo = window.AhmedOS.labo;
+      const lignes = [["r1", "R1         192.168.10.1     22/ssh"], ["sw1", "SW1        192.168.10.2     22/ssh"], ["srv-ad", "SRV-AD     192.168.10.10    53/dns 389/ldap 445/smb"],
+        ["srv-web", "SRV-WEB    192.168.10.20    22/ssh 80/http 443/https"], ["glpi", "GLPI       192.168.10.30    22/ssh 80/http 443/https"], ["pc-ahmed", "PC-AHMED   192.168.10.50    aucun"]]
+        .filter(([id]) => !labo || id === "pc-ahmed" || labo.etat(id) === "up");
+      ecrire(`<b>HÔTE       ADRESSE IP       PORTS OUVERTS</b>\n${lignes.map((l) => l[1]).join("\n")}\n<span class="t-ok">${lignes.length} hôtes actifs</span>${lignes.length < 6 ? ` <span class="t-err">· ${6 - lignes.length} hors ligne</span>` : ""} · simulation de mon labo`);
     },
     visite() { ecrire("Lancement de la visite guidée…", "t-gris"); demarrerVisite(); },
     date() { ecrire(new Date().toLocaleString("fr-FR", { dateStyle: "full", timeStyle: "short" })); },
@@ -836,6 +844,7 @@ PC-AHMED   192.168.10.50    aucun
   // Petite interface pour les applications de apps.js
   window.AhmedOS = {
     ouvrir, fermer, notifier, ecrire,
+    lancer(cmd) { ouvrir("terminal"); executer(cmd, true); },
     commande(nom, f) { C[nom] = f; },
     estMobile: () => mobile.matches,
     reduit,
