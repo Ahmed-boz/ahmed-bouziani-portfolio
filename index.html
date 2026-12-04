@@ -22,7 +22,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 
@@ -57,12 +57,27 @@
 <!-- Démarrage -->
 <div class="boot" id="boot" aria-hidden="true">
   <div class="boot-post"><div id="post"></div><span class="boot-curseur"></span></div>
-  <div class="boot-logo">
-    <svg class="boot-diamant"><use href="#i-logo"/></svg>
-    <p class="boot-nom">AhmedOS</p>
-    <div class="boot-barre"><i></i></div>
-    <p class="boot-sous">Chargement du profil d’Ahmed Bouziani…</p>
+  <div class="boot-session">
+    <div class="bs-heure"><b id="bs-h">08<i>:</i>30</b><span id="bs-d">SIO.LOCAL</span></div>
+    <div class="bs-cad"><p>Appuie sur</p><div class="bs-touches"><kbd>Ctrl</kbd><span>+</span><kbd>Alt</kbd><span>+</span><kbd>Suppr</kbd></div><p>pour ouvrir une session</p></div>
+    <div class="bs-carte">
+      <div class="bs-qui"><div class="bs-avatar">AB</div><div><b>Ahmed Bouziani</b><span>SIO\ahmed · Admins du domaine</span></div></div>
+      <div class="bs-mdp"><div class="bs-champ"><span id="bs-points"></span><i class="bs-caret"></i></div><span class="bs-go">→</span></div>
+      <div class="bs-gpo"><div>
+        <p class="bs-titre"><span>Ouverture de session</span><span class="bs-tourne" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></p>
+        <ul>
+          <li>Authentification Kerberos · SRV-AD</li>
+          <li>Stratégies de groupe appliquées (3)</li>
+          <li>Lecteur réseau P:\ monté</li>
+          <li>Préparation du bureau AhmedOS…</li>
+        </ul>
+        <div class="bs-progression"><div class="bs-barre"></div><b class="bs-pct">0 %</b></div>
+      </div></div>
+    </div>
+    <p class="bs-domaine"><i></i><span>Recherche du contrôleur de domaine…</span></p>
+    <svg class="bs-souris" viewBox="0 0 24 32"><path d="M2 2v24l6.5-6 4.2 9.3 4.4-2-4.2-9.1H22z" fill="#fff" stroke="#141218" stroke-width="2.2" stroke-linejoin="round"/></svg>
   </div>
+  <i class="bs-flash"></i>
   <button class="boot-passer" type="button">Passer ›</button>
 </div>
 
@@ -742,7 +757,7 @@
   <button class="app" type="button" data-ouvrir="terminal"><svg aria-hidden="true"><use href="#i-terminal"/></svg><span class="bulle">Terminal</span></button>
 </nav>
 
-<script src="os.js?v=11"></script>
+<script src="os.js?v=17"></script>
 <script src="apps.js?v=11"></script>
 <script src="netlab.js?v=11"></script>
 <script src="radar.js?v=11"></script>

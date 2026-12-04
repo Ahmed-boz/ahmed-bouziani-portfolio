@@ -25,22 +25,30 @@
   /* =====================================================================
      Fenêtres
      ===================================================================== */
-  // Disposition d'accueil : Bienvenue à gauche, terminal et compétences dans la place restante à droite
-  // (les fenêtres se placent entre la colonne d'icônes de gauche et celle de droite)
+  // Disposition d'accueil : Bienvenue à gauche ; à droite, si la place le permet, la « vitrine »
+  // (Radar en haut, Supervision en bas), sinon le terminal et les compétences.
+  // Les fenêtres se placent entre la colonne d'icônes de gauche et celle de droite.
   function accueil() {
-    const W = bureau.clientWidth, { gauche, droite } = bordsIcones();
-    const bx = Math.max(124, Math.round(gauche + 18)), bw = Math.round(Math.min(660, Math.max(520, W * 0.46)));
-    const marge = Math.round(droite + 22);
-    return { bx, bw, marge, libre: W - (bx + bw) - marge - 24 };
+    const W = bureau.clientWidth, H = bureau.clientHeight, { gauche, droite } = bordsIcones();
+    const bx = Math.max(124, Math.round(gauche + 18)), marge = Math.round(droite + 22);
+    const dispo = W - bx - marge;
+    const vitrine = H >= 600 && dispo - 520 - 24 >= 500;
+    const bw = vitrine
+      ? Math.round(Math.min(660, Math.max(520, dispo - 24 - Math.min(820, Math.max(500, dispo * 0.5)))))
+      : Math.round(Math.min(660, Math.max(520, W * 0.46)));
+    return { bx, bw, marge, libre: dispo - bw - 24, vitrine };
   }
   function placer(f, mode) {
     const app = f.dataset.app, W = bureau.clientWidth, H = bureau.clientHeight, A = accueil();
     let w = Math.min(LARGEURS[app] || 600, W - 32);
-    if (mode === "accueil") w = app === "bienvenue" ? A.bw : Math.min(560, Math.max(380, A.libre));
+    if (mode === "accueil") w = app === "bienvenue" ? A.bw : A.vitrine ? Math.min(LARGEURS[app] || 600, A.libre) : Math.min(560, Math.max(380, A.libre));
+    const hautVitrine = Math.round((H - 108 - 14 - 14) * 0.5);
     let x, y;
     if (mode === "accueil" && app === "bienvenue") { x = A.bx; y = 22; }
     else if (mode === "accueil" && app === "terminal") { x = W - w - A.marge; y = 14; }
     else if (mode === "accueil" && app === "competences") { x = W - w - A.marge; y = Math.round(H * 0.43); }
+    else if (mode === "accueil" && app === "radar") { x = W - w - A.marge; y = 14; }
+    else if (mode === "accueil" && app === "supervision") { x = W - w - A.marge; y = 14 + hautVitrine + 14; }
     else if (mode === "visite") { x = Math.round((W - w) / 2); y = 18; }
     else { x = Math.round((W - w) / 2 + cascade * 28 - 60); y = 22 + cascade * 26; cascade = (cascade + 1) % 6; }
     x = Math.max(8, Math.min(x, W - w - 8));
@@ -48,7 +56,7 @@
     f.style.width = w + "px";
     f.style.left = x + "px";
     f.style.top = y + "px";
-    f.style.maxHeight = Math.max(260, H - y - (mode === "visite" ? 170 : 108)) + "px";
+    f.style.maxHeight = (mode === "accueil" && app === "radar" ? hautVitrine : Math.max(260, H - y - (mode === "visite" ? 170 : 108))) + "px";
     f.dataset.place = "1";
   }
   function premierPlan(f) {
@@ -763,6 +771,7 @@
     boot.addEventListener("click", passer);
     addEventListener("keydown", passer, { once: true });
     const post = $("#post");
+    const etape = async (ms) => { if (!passe) await attendre(ms); };
     const LIGNES = [
       ["AhmedOS BIOS v26.12 · édition BTS SIO", ""],
       ["Copyright (C) 2026 Ahmed Bouziani", "gris"],
@@ -772,8 +781,6 @@
       ["Réseau ............ 192.168.10.0/24 · VLAN 10", "ok"],
       ["Langues ........... anglais B2 · arabe A1", "ok"],
       ["Stage ............. mai → août · 4 à 5 semaines", "encours"],
-      ["", ""],
-      ["Démarrage d’AhmedOS…", ""],
     ];
     for (const [t, etat] of LIGNES) {
       if (passe) break;
@@ -781,14 +788,90 @@
       l.innerHTML = esc(t) + (etat === "ok" ? ' <span class="ok">[ OK ]</span>' : etat === "encours" ? ' <span class="encours">[ EN RECHERCHE ]</span>' : "") || "&nbsp;";
       if (etat === "gris") l.className = "gris";
       post.appendChild(l);
-      await attendre(t ? 150 : 70);
+      await attendre(t ? 110 : 50);
     }
-    if (!passe) await attendre(380);
-    boot.classList.add("logo");
-    for (let i = 0; i < 17 && !passe; i++) await attendre(100);
-    boot.classList.add("sortie");
-    await attendre(passe ? 250 : 520);
-    html.classList.remove("demarrage");
+    await etape(260);
+
+    // Ouverture de session sur le domaine (façon Windows + Active Directory)
+    const maintenant = new Date();
+    const [hh, mm] = maintenant.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }).split(":");
+    $("#bs-h").innerHTML = `${hh}<i>:</i>${mm}`;
+    $("#bs-d").textContent = maintenant.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) + " · SIO.LOCAL";
+    const ecran = $(".boot-session", boot);
+    const posDans = (el) => { const a = el.getBoundingClientRect(), b = ecran.getBoundingClientRect(); return [a.left - b.left + a.width / 2, a.top - b.top + a.height / 2]; };
+    boot.classList.add("flash");
+    await etape(140);
+    boot.classList.add("session");
+    await etape(420);
+    // Ctrl + Alt + Suppr, comme sur un poste du domaine
+    for (const k of $$(".bs-touches kbd", boot)) { if (passe) break; k.classList.add("appui"); await attendre(110); }
+    await etape(380);
+    boot.classList.add("carte");
+    await etape(620);
+    const points = $("#bs-points");
+    for (let i = 0; i < 10 && !passe; i++) {
+      const p = document.createElement("b");
+      p.textContent = "•";
+      points.appendChild(p);
+      await attendre(62);
+    }
+    // la souris vient cliquer sur la flèche
+    const souris = $(".bs-souris", boot), go = $(".bs-go", boot);
+    if (!passe) {
+      const [x, y] = posDans(go);
+      const dep = [x + 26, y + 130]; // la souris monte depuis le bas de la carte
+      souris.style.opacity = "1";
+      await souris.animate([{ transform: `translate(${dep[0]}px, ${dep[1]}px)` }, { transform: `translate(${x - 4}px, ${y - 6}px)` }], { duration: 480, easing: "cubic-bezier(.3, .7, .2, 1)", fill: "forwards" }).finished;
+      souris.animate([{ scale: 1 }, { scale: 0.82 }, { scale: 1 }], { duration: 220 });
+      setTimeout(() => { souris.style.opacity = "0"; }, 260);
+    }
+    boot.classList.add("valide", "auth");
+    await etape(420);
+    // Kerberos puis stratégies de groupe, cochées une à une
+    const etapes = $$(".bs-gpo li", boot), domaine = $(".bs-domaine span", boot);
+    // barre de progression en blocs (façon installateur) + pourcentage
+    const cases = Array.from({ length: 22 }, () => { const c = document.createElement("i"); $(".bs-barre", boot).appendChild(c); return c; });
+    const pct = $(".bs-pct", boot);
+    let rempli = 0, cible = 0;
+    const remplir = () => {
+      if (rempli < cible) { cases[rempli].classList.add("on"); rempli++; }
+      pct.textContent = Math.round((rempli / cases.length) * 100) + " %";
+      if (rempli < cases.length && !passe) requestAnimationFrame(() => setTimeout(remplir, 28));
+    };
+    const progression = (k) => { cible = Math.round(k * cases.length); };
+    remplir();
+    const DUREES = ["41 ms", "0,28 s", "12 ms", "0,61 s"];
+    boot.classList.add("domaine");
+    souris.style.opacity = "0";
+    for (let i = 0; i < etapes.length && !passe; i++) {
+      etapes[i].classList.add("encours");
+      progression((i + 0.5) / etapes.length);
+      if (i === 0) {
+        await attendre(620);
+        domaine.textContent = "Connecté au domaine sio.local · DC : SRV-AD";
+        boot.classList.add("trouve");
+        boot.classList.remove("auth");
+        boot.classList.add("authentifie");
+      } else await attendre(i === etapes.length - 1 ? 460 : 300);
+      etapes[i].classList.replace("encours", "fait");
+      const t = document.createElement("em");
+      t.textContent = DUREES[i];
+      etapes[i].appendChild(t);
+      progression((i + 1) / etapes.length);
+    }
+    if (!passe) {
+      await attendre(180); // le temps que la barre finisse de se remplir
+      $(".bs-titre span", boot).textContent = "Bienvenue, Ahmed ✓";
+      boot.classList.add("bienvenue");
+    }
+    await etape(600);
+
+    // le rideau remonte et dévoile le bureau, qui fait sa mise au point en dessous
+    boot.classList.add("rideau");
+    html.classList.add("revele");
+    setTimeout(() => html.classList.remove("demarrage"), passe ? 450 : 850);
+    setTimeout(() => html.classList.remove("revele"), 1400);
+    await attendre(passe ? 60 : 160);
   }
 
   function entrerBureau() {
@@ -809,13 +892,17 @@
     }
     const W = innerWidth, H = innerHeight;
     setTimeout(() => ouvrir("bienvenue", { mode: "accueil", sansHash: true, sansFocus: true }), 140 * d);
-    if (accueil().libre >= 400) {
+    const A = accueil();
+    if (A.vitrine) { // les apps phares s'ouvrent d'elles-mêmes
+      setTimeout(() => ouvrir("radar", { mode: "accueil", sansHash: true, sansFocus: true }), 380 * d);
+      setTimeout(() => ouvrir("supervision", { mode: "accueil", sansHash: true, sansFocus: true }), 620 * d);
+    } else if (A.libre >= 400) {
       setTimeout(() => {
         ouvrir("terminal", { mode: "accueil", sansHash: true, sansFocus: true });
         setTimeout(() => taper("neofetch"), 650 * d);
       }, 360 * d);
     }
-    if (accueil().libre >= 520 && H >= 760 && !cibleHash) setTimeout(() => ouvrir("competences", { mode: "accueil", sansHash: true, sansFocus: true }), 580 * d);
+    if (!A.vitrine && A.libre >= 520 && H >= 760 && !cibleHash) setTimeout(() => ouvrir("competences", { mode: "accueil", sansHash: true, sansFocus: true }), 580 * d);
     if (cibleHash) setTimeout(() => ouvrir(cibleHash, { sansHash: true }), 800 * d);
     setTimeout(() => { if (fenetres.bienvenue && !fenetres.bienvenue.hidden && !cibleHash) premierPlan(fenetres.bienvenue); }, 900 * d);
     setTimeout(notifStage, 2300 * d);
