@@ -17,8 +17,8 @@
   const bureau = $("#bureau");
   const fenetres = {};
   $$(".fenetre").forEach((f) => { fenetres[f.dataset.app] = f; });
-  const NOMS = { bienvenue: "Bienvenue", profil: "Profil", parcours: "Parcours", competences: "Compétences", realisations: "Réalisations", stages: "Stages", veille: "Veille", contact: "Contact", terminal: "Terminal", apropos: "À propos", corbeille: "Corbeille", applications: "Applications", netlab: "NetLab", photos: "Photos", "calc-ip": "Calculatrice IP", tickets: "Tickets", demineur: "Démineur" };
-  const LARGEURS = { bienvenue: 660, profil: 640, parcours: 620, competences: 640, realisations: 780, stages: 520, veille: 780, contact: 600, terminal: 560, apropos: 450, corbeille: 380, applications: 640, netlab: 1060, photos: 800, "calc-ip": 600, tickets: 620, demineur: 360 };
+  const NOMS = { bienvenue: "Bienvenue", profil: "Profil", parcours: "Parcours", competences: "Compétences", realisations: "Réalisations", stages: "Stages", veille: "Veille", contact: "Contact", terminal: "Terminal", apropos: "À propos", corbeille: "Corbeille", applications: "Applications", netlab: "NetLab", radar: "Radar", photos: "Photos", "calc-ip": "Calculatrice IP", tickets: "Tickets", demineur: "Démineur" };
+  const LARGEURS = { bienvenue: 660, profil: 640, parcours: 620, competences: 640, realisations: 780, stages: 520, veille: 780, contact: 600, terminal: 560, apropos: 450, corbeille: 380, applications: 640, netlab: 1060, radar: 820, photos: 800, "calc-ip": 600, tickets: 620, demineur: 360 };
   const CV = "cv-ahmed-bouziani.pdf";
   let zMax = 30, cascade = 0;
 
@@ -480,11 +480,11 @@
 
   /* ---------- Notifications ---------- */
   const zoneNotifs = $(".notifs");
-  function notifier({ titre, texte, action: agir }) {
+  function notifier({ titre, texte, action: agir, ico = "AB", couleur }) {
     const n = document.createElement("div");
     n.className = "notif" + (agir ? " cliquable" : "");
     n.setAttribute("role", "status");
-    n.innerHTML = `<span class="notif-ico" aria-hidden="true">AB</span><div><b>${esc(titre)}</b><p>${esc(texte)}</p></div><button class="notif-fermer" type="button" aria-label="Fermer la notification">×</button>`;
+    n.innerHTML = `<span class="notif-ico" aria-hidden="true"${couleur ? ` style="background:${esc(couleur)}"` : ""}>${esc(ico)}</span><div><b>${esc(titre)}</b><p>${esc(texte)}</p></div><button class="notif-fermer" type="button" aria-label="Fermer la notification">×</button>`;
     const enlever = () => {
       if (!n.isConnected) return;
       if (reduit) return n.remove();
@@ -522,7 +522,7 @@
   };
   const APPS = { profil: "profil", "profil.txt": "profil", parcours: "parcours", competences: "competences", "compétences": "competences", realisations: "realisations", "réalisations": "realisations", stages: "stages", stage: "stages", veille: "veille", contact: "contact", apropos: "apropos", "a-propos": "apropos", corbeille: "corbeille", bienvenue: "bienvenue", terminal: "terminal",
     photos: "photos", galerie: "photos", "calc-ip": "calc-ip", calc: "calc-ip", calculatrice: "calc-ip", tickets: "tickets", ticket: "tickets", glpi: "tickets", demineur: "demineur", "démineur": "demineur", applications: "applications", apps: "applications",
-    netlab: "netlab", "packet-tracer": "netlab", packettracer: "netlab", simulateur: "netlab", labo: "netlab" };
+    netlab: "netlab", radar: "radar", alertes: "radar", cert: "radar", "cert-fr": "radar", "packet-tracer": "netlab", packettracer: "netlab", simulateur: "netlab", labo: "netlab" };
   const ms = (ext) => (ext ? 11 + Math.random() * 6 : 0.3 + Math.random() * 0.9).toFixed(1);
 
   const C = {
@@ -543,6 +543,7 @@
   <span class="t-cmd">ipcalc</span> [ip/cidr]  calculer un réseau (ex. ipcalc 172.16.5.4/20)
   <span class="t-cmd">open</span> netlab       mon simulateur réseau (façon Packet Tracer)
   <span class="t-cmd">open</span> demineur     faire une pause (aussi : photos, tickets, calc)
+  <span class="t-cmd">veille</span>            dernières alertes de sécurité (CERT-FR)
   <span class="t-cmd">visite</span>            visite guidée du portfolio
   <span class="t-cmd">clear</span>             effacer l’écran
 <span class="t-gris">↑ ↓ : historique · Tab : compléter</span>`);
@@ -690,7 +691,7 @@ PC-AHMED   192.168.10.50    aucun
   /* =====================================================================
      Visite guidée
      ===================================================================== */
-  const VISITE = ["profil", "parcours", "competences", "realisations", "netlab", "stages", "veille", "contact"];
+  const VISITE = ["profil", "parcours", "competences", "realisations", "netlab", "stages", "veille", "radar", "contact"];
   const barreV = $(".visite");
   let etape = -1;
   function demarrerVisite() {

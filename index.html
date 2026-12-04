@@ -22,7 +22,7 @@
     } catch (e) {}
   })();
 </script>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -48,6 +48,7 @@
   <symbol id="nl-serveur" viewBox="0 0 64 52"><rect x="17" y="2" width="30" height="48" rx="4" fill="currentColor" stroke="#141218" stroke-width="2.6"/><g fill="#FFF8EC" stroke="#141218" stroke-width="2"><rect x="22" y="8" width="20" height="6" rx="1.5"/><rect x="22" y="18" width="20" height="6" rx="1.5"/><rect x="22" y="28" width="20" height="6" rx="1.5"/></g><circle cx="39" cy="43" r="2.6" fill="#141218"/><circle cx="31" cy="43" r="2.6" fill="#FFF8EC" stroke="#141218" stroke-width="1.6"/></symbol>
   <symbol id="nl-switch" viewBox="0 0 64 52"><rect x="2" y="14" width="60" height="24" rx="5" fill="currentColor" stroke="#141218" stroke-width="2.6"/><g fill="#FFF8EC" stroke="#141218" stroke-width="1.8"><rect x="8" y="20" width="7" height="6" rx="1"/><rect x="18" y="20" width="7" height="6" rx="1"/><rect x="28" y="20" width="7" height="6" rx="1"/><rect x="38" y="20" width="7" height="6" rx="1"/><rect x="48" y="20" width="7" height="6" rx="1"/></g><path d="M9 31.5h45" stroke="#FFF8EC" stroke-width="2" stroke-linecap="round" stroke-dasharray="2.5 3.5"/></symbol>
   <symbol id="nl-routeur" viewBox="0 0 64 52"><path d="M6 19v14c0 6 11.6 10.5 26 10.5S58 39 58 33V19" fill="currentColor" stroke="#141218" stroke-width="2.6"/><ellipse cx="32" cy="19" rx="26" ry="10" fill="#FFF8EC" stroke="#141218" stroke-width="2.6"/><path d="M19 19h26M39 14.5l6 4.5-6 4.5M25 14.5L19 19l6 4.5" fill="none" stroke="#141218" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#16131F" stroke="#141218" stroke-width="2.6"/><circle cx="24" cy="24" r="13" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".5"/><circle cx="24" cy="24" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".5"/><path d="M24 24V5.5A18.5 18.5 0 0 1 40 14.75z" fill="currentColor" opacity=".8"/><path d="M24 24L40 14.75" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="31.5" cy="12.5" r="3" fill="#FF6A3D" stroke="#141218" stroke-width="1.4"/><circle cx="15" cy="31" r="2.3" fill="#FFD23F"/></symbol>
   <symbol id="i-corbeille" viewBox="0 0 48 48"><path d="M12 13h24l-2.5 30h-19z" fill="currentColor" stroke="#141218" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 13h32M19 7h10v6M20 20v16M28 20v16" fill="none" stroke="#141218" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -106,6 +107,7 @@
         <button role="menuitem" type="button" data-ouvrir="realisations">Réalisations</button>
         <button role="menuitem" type="button" data-ouvrir="stages">Stages</button>
         <button role="menuitem" type="button" data-ouvrir="veille">Veille</button>
+        <button role="menuitem" type="button" data-ouvrir="radar">Radar CERT-FR (en direct)</button>
         <button role="menuitem" type="button" data-ouvrir="contact">Contact</button>
         <hr>
         <button role="menuitem" type="button" data-ouvrir="applications">Toutes les applications</button>
@@ -161,6 +163,7 @@
   </nav>
   <div class="fichiers">
     <button class="ic" type="button" data-ouvrir="netlab" style="--c:#FF6A3D; --i:8"><svg aria-hidden="true"><use href="#i-netlab"/></svg><span>NetLab</span></button>
+    <button class="ic" type="button" data-ouvrir="radar" style="--c:#19C59A; --i:8"><svg aria-hidden="true"><use href="#i-radar"/></svg><span>Radar</span></button>
     <button class="ic" type="button" data-ouvrir="photos" style="--c:#8E6CFF; --i:8"><svg aria-hidden="true"><use href="#i-photos"/></svg><span>Photos</span></button>
     <button class="ic" type="button" data-ouvrir="calc-ip" style="--c:#3CC8FF; --i:9"><svg aria-hidden="true"><use href="#i-calc"/></svg><span>Calculatrice IP</span></button>
     <button class="ic" type="button" data-ouvrir="tickets" style="--c:#FFD23F; --i:10"><svg aria-hidden="true"><use href="#i-ticket"/></svg><span>Tickets</span></button>
@@ -352,6 +355,11 @@
     <header class="f-barre"><div class="f-boutons"><button class="f-fermer" type="button" aria-label="Fermer Veille"></button><button class="f-reduire" type="button" aria-label="Réduire Veille"></button><button class="f-agrandir" type="button" aria-label="Agrandir Veille"></button></div><i class="rayures"></i><h2 class="f-titre" id="t-veille">Navigateur · Veille technologique</h2><i class="rayures"></i></header>
     <div class="nav-barre" aria-hidden="true"><span class="nav-fleches">‹ ›</span><span class="nav-url">🔒 pearltrees.com/ahmed__</span><span class="nav-etoile">☆</span></div>
     <div class="f-corps veille">
+      <button class="veille-direct" type="button" data-ouvrir="radar">
+        <span class="vd-radar" aria-hidden="true"><i></i></span>
+        <span class="vd-txt"><b><i class="vd-point" aria-hidden="true"></i>En direct · Radar CERT-FR</b><span id="vd-resume">Les derniers bulletins de sécurité de l’ANSSI, récupérés automatiquement toutes les 6 heures.</span></span>
+        <span class="vd-ouvrir">Ouvrir le radar ›</span>
+      </button>
       <p class="intro">Je classe mes ressources par sujet sur Pearltrees, puis je les vérifie et les relie à ma formation en systèmes et réseaux.</p>
       <div class="favoris">
         <a class="favori" href="https://www.pearltrees.com/ahmed__/zoom-sur-la-faille-php/id110354488" target="_blank" rel="noopener noreferrer" style="--c:#FF6A3D">
@@ -363,11 +371,58 @@
       </div>
       <h3>Mon circuit de veille</h3>
       <ol class="circuit">
-        <li><b>Collecter</b><span>Alertes, flux RSS et sites spécialisés sur mes thèmes.</span></li>
+        <li><b>Collecter</b><span>Flux du CERT-FR (app Radar), alertes et sites spécialisés.</span></li>
         <li><b>Vérifier</b><span>Fiabilité de chaque source avec la méthode QQOQCCP.</span></li>
         <li><b>Classer</b><span>Articles retenus rangés par thème sur Pearltrees.</span></li>
         <li><b>Exploiter</b><span>Mise en pratique en formation, en stage et dans mon labo.</span></li>
       </ol>
+    </div>
+  </section>
+
+  <!-- ========== RADAR CERT-FR ========== -->
+  <section class="fenetre f-vert" id="radar" data-app="radar" role="dialog" aria-labelledby="t-radar" hidden>
+    <header class="f-barre"><div class="f-boutons"><button class="f-fermer" type="button" aria-label="Fermer Radar"></button><button class="f-reduire" type="button" aria-label="Réduire Radar"></button><button class="f-agrandir" type="button" aria-label="Agrandir Radar"></button></div><i class="rayures"></i><h2 class="f-titre" id="t-radar">Radar · Veille sécurité en direct</h2><i class="rayures"></i></header>
+    <div class="f-corps rd-app">
+      <div class="rd-console">
+        <div class="rd-ecran" aria-hidden="true">
+          <div class="rd-disque">
+            <i class="rd-balayage"></i>
+            <div class="rd-points"></div>
+          </div>
+        </div>
+        <div class="rd-infos">
+          <p class="rd-source">CERT-FR · ANSSI</p>
+          <h3 class="rd-titre">Veille sécurité <em>en direct</em></h3>
+          <div class="rd-compteurs">
+            <div class="rd-cpt" style="--c:#FF5A5A"><b data-cpt="alertes">–</b><span>alertes en cours</span></div>
+            <div class="rd-cpt" style="--c:var(--jaune)"><b data-cpt="semaine">–</b><span>avis cette semaine</span></div>
+            <div class="rd-cpt" style="--c:var(--vert)"><b data-cpt="labo">–</b><span>touchent mon labo</span></div>
+          </div>
+          <p class="rd-etat" aria-live="polite"><i></i><span>Connexion au flux…</span></p>
+        </div>
+      </div>
+      <div class="rd-barre">
+        <div class="rd-filtres" role="toolbar" aria-label="Filtrer les bulletins">
+          <button type="button" data-filtre="tout" aria-pressed="true">Tout <span></span></button>
+          <button type="button" data-filtre="alerte" aria-pressed="false">Alertes <span></span></button>
+          <button type="button" data-filtre="avis" aria-pressed="false">Avis <span></span></button>
+          <button type="button" data-filtre="labo" aria-pressed="false">★ Mon labo <span></span></button>
+          <button type="button" data-filtre="actualite" aria-pressed="false">Bulletins <span></span></button>
+        </div>
+        <label class="rd-cherche"><span class="visually-hidden">Rechercher un produit</span><input type="search" placeholder="Rechercher (ex. Cisco)" spellcheck="false" autocomplete="off"></label>
+      </div>
+      <ul class="rd-liste" aria-live="polite"></ul>
+      <p class="rd-vide" hidden>Aucun bulletin ne correspond.</p>
+      <div class="rd-pipeline">
+        <h3>Comment ça marche</h3>
+        <ol>
+          <li><b>cert.cyber.gouv.fr</b><span>flux RSS publics de l’ANSSI</span></li>
+          <li><b>GitHub Actions</b><span>script Python lancé toutes les 6 h</span></li>
+          <li><b>certfr.json</b><span>branche <code>veille-donnees</code></span></li>
+          <li><b>AhmedOS</b><span>tri, impacts et « Mon labo »</span></li>
+        </ol>
+        <p class="rd-note">« ★ Mon labo » signale les bulletins qui concernent un outil de ma formation (voir Compétences → Outils).</p>
+      </div>
     </div>
   </section>
 
@@ -420,12 +475,12 @@
     <div class="f-corps photos">
       <h3 class="titre-doc">Galerie</h3>
       <ul class="grille-photos">
-        <li data-album="portfolio"><button class="vignette" type="button" data-src="galerie/ahmedos-v3.jpg" data-legende="La version actuelle de mon portfolio : un système d’exploitation rétro avec fenêtres, dock et terminal."><img src="galerie/ahmedos-v3-mini.jpg" alt="AhmedOS · v3" loading="lazy" width="280" height="175"><span class="v-titre">AhmedOS · v3</span><span class="v-date">Décembre 2026</span></button></li>
-        <li data-album="portfolio"><button class="vignette" type="button" data-src="galerie/ahmedos-mobile.jpg" data-legende="Sur téléphone, le bureau devient un écran d’accueil et chaque application s’ouvre en plein écran."><img src="galerie/ahmedos-mobile-mini.jpg" alt="AhmedOS sur mobile" loading="lazy" width="280" height="175"><span class="v-titre">AhmedOS sur mobile</span><span class="v-date">Décembre 2026</span></button></li>
-        <li data-album="portfolio"><button class="vignette" type="button" data-src="galerie/portfolio-v2-intro-3d.jpg" data-legende="Deuxième version : une intro en 3D (Three.js) qui traverse une allée de serveurs avant d’arriver sur le site."><img src="galerie/portfolio-v2-intro-3d-mini.jpg" alt="Intro 3D « data center » · v2" loading="lazy" width="280" height="175"><span class="v-titre">Intro 3D « data center » · v2</span><span class="v-date">Novembre 2026</span></button></li>
-        <li data-album="portfolio"><button class="vignette" type="button" data-src="galerie/portfolio-v1-terminal.jpg" data-legende="Première version : un portfolio sombre avec un terminal interactif et le schéma de mon labo."><img src="galerie/portfolio-v1-terminal-mini.jpg" alt="Portfolio « terminal » · v1" loading="lazy" width="280" height="175"><span class="v-titre">Portfolio « terminal » · v1</span><span class="v-date">Novembre 2026</span></button></li>
-        <li data-album="documents"><button class="vignette" type="button" data-src="galerie/carte-heuristique.jpg" data-legende="Réalisée avec MindMeister pour la réalisation R1 (module B1.6)."><img src="galerie/carte-heuristique-mini.jpg" alt="Carte heuristique du métier" loading="lazy" width="280" height="175"><span class="v-titre">Carte heuristique du métier</span><span class="v-date">Octobre 2026</span></button></li>
-        <li data-album="documents"><button class="vignette" type="button" data-src="galerie/fiche-metier.jpg" data-legende="Le document de présentation du métier d’administrateur systèmes et réseaux (module B1.6)."><img src="galerie/fiche-metier-mini.jpg" alt="Fiche métier" loading="lazy" width="280" height="175"><span class="v-titre">Fiche métier</span><span class="v-date">Octobre 2026</span></button></li>
+        <li data-album="portfolio"><button class="vignette" type="button" data-src="galerie/ahmedos-v3.webp" data-legende="La version actuelle de mon portfolio : un système d’exploitation rétro avec fenêtres, dock et terminal."><img src="galerie/ahmedos-v3-mini.webp" alt="AhmedOS · v3" loading="lazy" width="280" height="175"><span class="v-titre">AhmedOS · v3</span><span class="v-date">Décembre 2026</span></button></li>
+        <li data-album="portfolio"><button class="vignette" type="button" data-src="galerie/ahmedos-mobile.webp" data-legende="Sur téléphone, le bureau devient un écran d’accueil et chaque application s’ouvre en plein écran."><img src="galerie/ahmedos-mobile-mini.webp" alt="AhmedOS sur mobile" loading="lazy" width="280" height="175"><span class="v-titre">AhmedOS sur mobile</span><span class="v-date">Décembre 2026</span></button></li>
+        <li data-album="portfolio"><button class="vignette" type="button" data-src="galerie/portfolio-v2-intro-3d.webp" data-legende="Deuxième version : une intro en 3D (Three.js) qui traverse une allée de serveurs avant d’arriver sur le site."><img src="galerie/portfolio-v2-intro-3d-mini.webp" alt="Intro 3D « data center » · v2" loading="lazy" width="280" height="175"><span class="v-titre">Intro 3D « data center » · v2</span><span class="v-date">Novembre 2026</span></button></li>
+        <li data-album="portfolio"><button class="vignette" type="button" data-src="galerie/portfolio-v1-terminal.webp" data-legende="Première version : un portfolio sombre avec un terminal interactif et le schéma de mon labo."><img src="galerie/portfolio-v1-terminal-mini.webp" alt="Portfolio « terminal » · v1" loading="lazy" width="280" height="175"><span class="v-titre">Portfolio « terminal » · v1</span><span class="v-date">Novembre 2026</span></button></li>
+        <li data-album="documents"><button class="vignette" type="button" data-src="galerie/carte-heuristique.webp" data-legende="Réalisée avec MindMeister pour la réalisation R1 (module B1.6)."><img src="galerie/carte-heuristique-mini.webp" alt="Carte heuristique du métier" loading="lazy" width="280" height="175"><span class="v-titre">Carte heuristique du métier</span><span class="v-date">Octobre 2026</span></button></li>
+        <li data-album="documents"><button class="vignette" type="button" data-src="galerie/fiche-metier.webp" data-legende="Le document de présentation du métier d’administrateur systèmes et réseaux (module B1.6)."><img src="galerie/fiche-metier-mini.webp" alt="Fiche métier" loading="lazy" width="280" height="175"><span class="v-titre">Fiche métier</span><span class="v-date">Octobre 2026</span></button></li>
         <li data-album="labos" class="a-venir"><div class="vignette vide"><span class="plus" aria-hidden="true">+</span><b>Mes machines virtuelles</b><small>Captures à venir</small></div></li>
         <li data-album="labos" class="a-venir"><div class="vignette vide"><span class="plus" aria-hidden="true">+</span><b>Active Directory</b><small>Captures à venir</small></div></li>
         <li data-album="labos" class="a-venir"><div class="vignette vide"><span class="plus" aria-hidden="true">+</span><b>GLPI</b><small>Captures à venir</small></div></li>
@@ -588,6 +643,7 @@
         <button class="lanceur-app" type="button" data-ouvrir="veille" style="--c:#3CC8FF"><svg aria-hidden="true"><use href="#i-globe"/></svg><b>Veille</b><span>Mes collections</span></button>
         <button class="lanceur-app" type="button" data-ouvrir="contact" style="--c:#FF6A3D"><svg aria-hidden="true"><use href="#i-enveloppe"/></svg><b>Contact</b><span>Me joindre</span></button>
         <button class="lanceur-app" type="button" data-ouvrir="netlab" style="--c:#FF6A3D"><svg aria-hidden="true"><use href="#i-netlab"/></svg><b>NetLab</b><span>Simulateur réseau</span></button>
+        <button class="lanceur-app" type="button" data-ouvrir="radar" style="--c:#19C59A"><svg aria-hidden="true"><use href="#i-radar"/></svg><b>Radar</b><span>Alertes CERT-FR</span></button>
         <button class="lanceur-app" type="button" data-ouvrir="photos" style="--c:#8E6CFF"><svg aria-hidden="true"><use href="#i-photos"/></svg><b>Photos</b><span>La galerie</span></button>
         <button class="lanceur-app" type="button" data-ouvrir="calc-ip" style="--c:#3CC8FF"><svg aria-hidden="true"><use href="#i-calc"/></svg><b>Calculatrice IP</b><span>Réseaux et masques</span></button>
         <button class="lanceur-app" type="button" data-ouvrir="tickets" style="--c:#FFD23F"><svg aria-hidden="true"><use href="#i-ticket"/></svg><b>Tickets</b><span>Ouvrir une demande</span></button>
@@ -615,6 +671,7 @@
   <button class="app" type="button" data-ouvrir="contact" style="--c:#FF6A3D"><svg aria-hidden="true"><use href="#i-enveloppe"/></svg><span class="bulle">Contact</span></button>
   <i class="sep masque-mobile" aria-hidden="true"></i>
   <button class="app masque-mobile" type="button" data-ouvrir="netlab" style="--c:#FF6A3D"><svg aria-hidden="true"><use href="#i-netlab"/></svg><span class="bulle">NetLab</span></button>
+  <button class="app masque-mobile" type="button" data-ouvrir="radar" style="--c:#19C59A"><svg aria-hidden="true"><use href="#i-radar"/></svg><span class="bulle">Radar CERT-FR</span></button>
   <button class="app masque-mobile" type="button" data-ouvrir="photos" style="--c:#8E6CFF"><svg aria-hidden="true"><use href="#i-photos"/></svg><span class="bulle">Photos</span></button>
   <button class="app masque-mobile" type="button" data-ouvrir="calc-ip" style="--c:#3CC8FF"><svg aria-hidden="true"><use href="#i-calc"/></svg><span class="bulle">Calculatrice IP</span></button>
   <button class="app masque-mobile" type="button" data-ouvrir="tickets" style="--c:#FFD23F"><svg aria-hidden="true"><use href="#i-ticket"/></svg><span class="bulle">Tickets</span></button>
@@ -623,8 +680,9 @@
   <button class="app" type="button" data-ouvrir="terminal"><svg aria-hidden="true"><use href="#i-terminal"/></svg><span class="bulle">Terminal</span></button>
 </nav>
 
-<script src="os.js?v=5"></script>
-<script src="apps.js?v=5"></script>
-<script src="netlab.js?v=5"></script>
+<script src="os.js?v=9"></script>
+<script src="apps.js?v=9"></script>
+<script src="netlab.js?v=9"></script>
+<script src="radar.js?v=9"></script>
 </body>
 </html>
